@@ -14,9 +14,11 @@ const inputClass =
 export function AuthForm({
   register = false,
   googleError = false,
+  next = null,
 }: {
   register?: boolean
   googleError?: boolean
+  next?: string | null
 }) {
   const [error, setError] = useState(
     googleError
@@ -25,9 +27,8 @@ export function AuthForm({
   )
   const [busy, setBusy] = useState("")
   const [visible, setVisible] = useState(false)
-  const destination = register
-    ? "/dashboard?welcome=registered"
-    : "/dashboard?welcome=login"
+  const destination = next ?? "/dashboard"
+  const otherPage = (register ? "/login" : "/register") + (next ? `?next=${encodeURIComponent(next)}` : "")
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -84,8 +85,8 @@ export function AuthForm({
     try {
       const result = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/dashboard?welcome=login",
-        newUserCallbackURL: "/dashboard?welcome=registered",
+        callbackURL: destination,
+        newUserCallbackURL: destination,
         errorCallbackURL: (register ? "/register" : "/login") + "?error=google",
       })
       if (!result.error && result.data?.url) return
@@ -209,7 +210,7 @@ export function AuthForm({
           {register ? "Already have an account?" : "New to Caterly?"}{" "}
           <Link
             className="font-bold text-terracotta hover:underline"
-            href={register ? "/login" : "/register"}
+            href={otherPage}
           >
             {register ? "Log in" : "Register"}
           </Link>
