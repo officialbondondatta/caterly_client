@@ -1,9 +1,9 @@
-const LoginPage = () => {
-    return (
-        <div>
-            <h1>Login</h1>
-        </div>
-    );
-};
+import { AuthForm } from "../auth-form"
 
-export default LoginPage;
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>
+}) {
+  return <AuthForm googleError={Boolean((await searchParams).error)} />
+}
