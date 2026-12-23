@@ -2,7 +2,7 @@ import "server-only"
 import { headers } from "next/headers"
 import { auth } from "./auth"
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000"
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5050"
 
 export async function getServerSession() {
   return auth.api.getSession({ headers: await headers() })
