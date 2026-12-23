@@ -8,6 +8,7 @@ import { Menu as Dropdown } from "@base-ui/react/menu"
 import { toast } from "sonner"
 import { ChevronDown, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react"
 import { authClient } from "@/app/lib/auth-client"
+import { clearToken } from "@/app/lib/api"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { Brand } from "./brand"
@@ -26,9 +27,7 @@ export function Navbar() {
   const [failedImage, setFailedImage] = useState<string | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const mobileTrigger = useRef<HTMLButtonElement>(null)
-  const user = session?.user as
-    | (NonNullable<typeof session>["user"] & { role?: string })
-    | undefined
+  const user = session?.user
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -41,6 +40,7 @@ export function Navbar() {
     try {
       const result = await authClient.signOut()
       if (result.error) throw new Error("Sign out failed")
+      clearToken()
       toast.success("Logged out.")
       router.push("/")
       router.refresh()
