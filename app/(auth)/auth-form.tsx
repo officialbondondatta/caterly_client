@@ -3,11 +3,13 @@
 import Link from "next/link"
 import { useState, type FormEvent } from "react"
 import { Eye, EyeOff, CookingPot } from "lucide-react"
+import { toast } from "sonner"
 import { authClient } from "@/app/lib/auth-client"
+import { Button } from "@/components/ui/button"
 import { passwordMin, passwordMax, profileError } from "@/app/lib/profile"
 
 const inputClass =
-  "mt-2 block w-full rounded-lg border bg-background px-3 py-3 font-normal focus:outline-2 focus:outline-orange-600"
+  "mt-2 block w-full rounded-xl border border-input bg-card px-4 py-3 font-normal text-foreground transition-colors placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25 focus-visible:outline-none"
 
 export function AuthForm({
   register = false,
@@ -66,6 +68,7 @@ export function AuthForm({
               : error.message || "Check your details and try again."
           )
       } else {
+        toast.success(register ? "Welcome to CaterPro!" : "Welcome back!")
         window.location.assign(destination)
         return
       }
@@ -92,14 +95,14 @@ export function AuthForm({
   }
 
   return (
-    <section className="grid place-items-center bg-orange-50/50 px-4 py-12 dark:bg-stone-950">
-      <div className="w-full max-w-md rounded-2xl border bg-card p-6 shadow-sm sm:p-9">
+    <section className="grid place-items-center bg-linear-to-b from-oat/60 to-background px-4 py-16">
+      <div className="w-full max-w-md rounded-3xl border border-border bg-card p-6 shadow-xl shadow-espresso/5 sm:p-10">
         <CookingPot
           aria-hidden
-          className="mx-auto mb-4 text-orange-600"
+          className="mx-auto mb-4 text-terracotta"
           size={34}
         />
-        <h1 className="text-center text-3xl font-bold tracking-tight">
+        <h1 className="text-center text-3xl font-semibold">
           {register ? "Create your account" : "Welcome back"}
         </h1>
         <p className="mt-2 text-center text-sm text-muted-foreground">
@@ -107,25 +110,26 @@ export function AuthForm({
             ? "Join CaterPro as a customer."
             : "Log in to your CaterPro account."}
         </p>
-        <button
+        <Button
           type="button"
+          variant="outline"
           disabled={!!busy}
           onClick={google}
-          className="mt-6 w-full rounded-lg border py-3 text-sm font-semibold hover:bg-muted disabled:opacity-60"
+          className="mt-7 w-full"
         >
           {busy === "google"
             ? "Connecting…"
             : register
               ? "Sign up with Google"
               : "Log in with Google"}
-        </button>
+        </Button>
         <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground before:flex-1 before:border-t after:flex-1 after:border-t">
           or use email
         </div>
         {error && (
           <p
             role="alert"
-            className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-800"
+            className="mb-4 rounded-xl bg-destructive/10 p-3 text-sm text-destructive"
           >
             {error}
           </p>
@@ -193,21 +197,18 @@ export function AuthForm({
               </p>
             )}
           </div>
-          <button
-            disabled={!!busy}
-            className="rounded-lg bg-orange-700 py-3 font-semibold text-white hover:bg-orange-800 disabled:opacity-60"
-          >
+          <Button type="submit" disabled={!!busy} className="mt-1 w-full">
             {busy === "email"
               ? "Please wait…"
               : register
                 ? "Create account"
                 : "Log in"}
-          </button>
+          </Button>
         </form>
         <p className="mt-6 text-center text-sm">
           {register ? "Already have an account?" : "New to CaterPro?"}{" "}
           <Link
-            className="font-semibold text-orange-700 hover:underline dark:text-orange-400"
+            className="font-bold text-terracotta hover:underline"
             href={register ? "/login" : "/register"}
           >
             {register ? "Log in" : "Register"}
