@@ -1,19 +1,43 @@
 "use client"
 
-import { useState } from "react"
+import type { FormEvent } from "react"
 import { ArrowRight } from "lucide-react"
+import { toast } from "sonner"
 
 export function Newsletter() {
-  const [message, setMessage] = useState("")
+  function subscribe(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    // UI only, as the brief asks. Nothing is stored.
+    toast.success("Subscribed. Thanks!")
+    event.currentTarget.reset()
+  }
+
   return (
-    <form onSubmit={(event) => { event.preventDefault(); setMessage("Thanks for your interest! Newsletter subscriptions are coming soon.") }} className="w-full md:max-w-md">
-      <label htmlFor="newsletter-email" className="sr-only">Email address</label>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <input id="newsletter-email" name="email" type="email" autoComplete="email" required placeholder="Enter your email address" className="min-h-12 min-w-0 flex-1 rounded-lg border border-white/20 bg-white/5 px-4 text-sm text-white placeholder:text-stone-400 focus-visible:outline-2 focus-visible:outline-orange-400" />
-        <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-orange-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">Subscribe <ArrowRight size={16} aria-hidden="true" /></button>
+    <form onSubmit={subscribe} className="w-full md:max-w-md">
+      <label htmlFor="newsletter-email" className="sr-only">
+        Email address
+      </label>
+      <div className="flex flex-col gap-2 rounded-full sm:flex-row sm:border sm:border-linen/15 sm:bg-linen/5 sm:p-1.5">
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          placeholder="you@example.com"
+          className="min-h-12 min-w-0 flex-1 rounded-full border border-linen/15 bg-linen/5 px-5 text-sm text-linen placeholder:text-linen/45 focus-visible:outline-2 focus-visible:outline-honey sm:border-0 sm:bg-transparent"
+        />
+        <button
+          type="submit"
+          className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-honey px-6 text-sm font-bold text-ink transition-colors hover:bg-linen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-honey"
+        >
+          Subscribe
+          <ArrowRight size={16} aria-hidden="true" />
+        </button>
       </div>
-      <p className="mt-3 text-xs text-stone-400">A little inspiration for your next gathering. No spam.</p>
-      <p role="status" className="mt-2 text-sm text-orange-200">{message}</p>
+      <p className="mt-3 pl-2 text-xs text-linen/55">
+        One email a month with new packages and offers.
+      </p>
     </form>
   )
 }

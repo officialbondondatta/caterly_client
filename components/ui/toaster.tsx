@@ -3,7 +3,7 @@
 import { Toaster as Sonner } from "sonner"
 import { useTheme } from "next-themes"
 
-/** App-wide toast host. Call `toast.success(...)` / `toast.error(...)` from "sonner". */
+// Toasts are fired with toast.success() / toast.error() from "sonner".
 export function Toaster() {
   const { resolvedTheme } = useTheme()
   return (

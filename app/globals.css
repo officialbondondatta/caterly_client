@@ -16,6 +16,9 @@
   --color-olive: var(--olive);
   --color-honey: var(--honey);
   --color-espresso: var(--espresso);
+  /* Fixed in both themes, for always-dark surfaces like the footer. */
+  --color-ink: #22170f;
+  --color-linen: #f5ebdd;
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);

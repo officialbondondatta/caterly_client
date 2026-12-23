@@ -1,89 +1,236 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
 import { Menu as Dropdown } from "@base-ui/react/menu"
-import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react"
+import { toast } from "sonner"
+import { ChevronDown, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react"
 import { authClient } from "@/app/lib/auth-client"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { Brand } from "./brand"
 import { navigation } from "./navigation"
-import { cn } from "@/lib/utils"
-
-const actionClass = "inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+import { ThemeToggle } from "./theme-toggle"
 
 export function Navbar() {
   const pathname = usePathname()
   const router = useRouter()
   const { data: session, isPending } = authClient.useSession()
-  const [mobileOpen, setMobileOpen] = useState(false)
+  // The menu remembers which page it was opened on, so navigating closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const mobileOpen = openOn === pathname
+  const setMobileOpen = (open: boolean) => setOpenOn(open ? pathname : null)
   const [signingOut, setSigningOut] = useState(false)
-  const [error, setError] = useState("")
   const [failedImage, setFailedImage] = useState<string | null>(null)
+  const [scrolled, setScrolled] = useState(false)
   const mobileTrigger = useRef<HTMLButtonElement>(null)
-  const user = session?.user
+  const user = session?.user as
+    | (NonNullable<typeof session>["user"] & { role?: string })
+    | undefined
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   async function logout() {
     setSigningOut(true)
-    setError("")
     try {
       const result = await authClient.signOut()
       if (result.error) throw new Error("Sign out failed")
-      setMobileOpen(false)
+      toast.success("Logged out.")
       router.push("/")
       router.refresh()
     } catch {
-      setError("Unable to log out. Please try again.")
+      toast.error("Unable to log out. Please try again.")
     } finally {
       setSigningOut(false)
     }
   }
 
-  function navLinks(mobile = false) {
-    return navigation.map(({ label, href }) => {
-      const active = href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`)
-      return <Link key={href} href={href} aria-current={active ? "page" : undefined} onClick={() => setMobileOpen(false)} className={cn("rounded-lg px-3 py-3 text-sm font-medium transition-colors hover:bg-orange-50 hover:text-orange-700 focus-visible:outline-2 focus-visible:outline-orange-500 dark:hover:bg-orange-950", active ? "text-orange-600" : "text-muted-foreground", mobile && "block")}>{label}</Link>
-    })
+  function isActive(href: string) {
+    return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
   }
 
+  const avatar = user && (
+    <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-oat font-heading text-sm font-semibold text-terracotta ring-2 ring-card">
+      {user.image && failedImage !== user.image ? (
+        <Image
+          src={user.image}
+          alt=""
+          width={36}
+          height={36}
+          unoptimized
+          onError={() => setFailedImage(user.image ?? null)}
+          className="size-9 object-cover"
+        />
+      ) : (
+        (user.name || user.email || "U").slice(0, 1).toUpperCase()
+      )}
+    </span>
+  )
+
   const authActions = isPending ? (
-    <div role="status" className="h-11 w-28 animate-pulse rounded-lg bg-muted"><span className="sr-only">Loading account</span></div>
+    <div role="status" className="h-11 w-36 animate-pulse rounded-full bg-muted">
+      <span className="sr-only">Loading account</span>
+    </div>
   ) : user ? (
     <>
-      <Link href="/dashboard" onClick={() => setMobileOpen(false)} className={cn(actionClass, "gap-2 hover:bg-muted")}><LayoutDashboard size={16} aria-hidden="true" />Dashboard</Link>
+      <Link href="/dashboard" className={buttonVariants({ variant: "ghost" })}>
+        <LayoutDashboard aria-hidden="true" />
+        Dashboard
+      </Link>
       <Dropdown.Root>
-        <Dropdown.Trigger disabled={signingOut} aria-label={`Open account menu for ${user.name || "your account"}`} className="flex min-h-11 items-center gap-2 rounded-full border border-border p-1.5 pr-3 focus-visible:outline-2 focus-visible:outline-orange-500">
-          <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-orange-100 text-sm font-semibold text-orange-800">
-            {user.image && failedImage !== user.image ? <Image src={user.image} alt={user.name || "Profile"} width={32} height={32} unoptimized onError={() => setFailedImage(user.image ?? null)} className="size-8 object-cover" /> : (user.name || user.email || "U").slice(0, 1).toUpperCase()}
-          </span>
-          <ChevronDown size={15} aria-hidden="true" />
+        <Dropdown.Trigger
+          disabled={signingOut}
+          aria-label={`Open account menu for ${user.name || "your account"}`}
+          className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card p-1 pr-3 transition-colors hover:border-terracotta/40 focus-visible:outline-2 focus-visible:outline-terracotta data-popup-open:border-terracotta/40"
+        >
+          {avatar}
+          <ChevronDown size={15} aria-hidden="true" className="text-muted-foreground" />
         </Dropdown.Trigger>
         <Dropdown.Portal>
-          <Dropdown.Positioner sideOffset={8} align="end" className="z-50">
-            <Dropdown.Popup className="w-64 rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-xl outline-none">
-              <div className="border-b border-border px-3 py-3"><p className="truncate text-sm font-semibold">{user.name}</p><p className="truncate text-xs text-muted-foreground">{user.email}</p></div>
-              <Dropdown.LinkItem closeOnClick render={<Link href="/dashboard" />} onClick={() => setMobileOpen(false)} className="mt-1 flex items-center gap-2 rounded-lg px-3 py-3 text-sm outline-none data-highlighted:bg-muted"><LayoutDashboard size={16} />Dashboard</Dropdown.LinkItem>
-              <Dropdown.Item disabled={signingOut} onClick={logout} className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-3 text-sm text-red-600 outline-none data-highlighted:bg-muted data-disabled:opacity-50"><LogOut size={16} />{signingOut ? "Logging out…" : "Logout"}</Dropdown.Item>
+          <Dropdown.Positioner sideOffset={10} align="end" className="z-50">
+            <Dropdown.Popup className="w-64 origin-(--transform-origin) rounded-2xl border border-border bg-popover p-2 text-popover-foreground shadow-xl shadow-espresso/10 outline-none transition-[transform,opacity] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
+              <div className="flex items-center gap-3 border-b border-border px-2 pt-2 pb-3">
+                {avatar}
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold">{user.name}</p>
+                  <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+                  {user.role && (
+                    <span className="mt-1 inline-block rounded-full bg-accent px-2 py-0.5 text-[0.7rem] font-bold text-accent-foreground">
+                      {user.role}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <Dropdown.LinkItem
+                closeOnClick
+                render={<Link href="/dashboard" />}
+                className="mt-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold outline-none data-highlighted:bg-secondary"
+              >
+                <LayoutDashboard size={16} aria-hidden="true" />
+                Dashboard
+              </Dropdown.LinkItem>
+              <Dropdown.LinkItem
+                closeOnClick
+                render={<Link href="/dashboard/profile" />}
+                className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold outline-none data-highlighted:bg-secondary"
+              >
+                <UserRound size={16} aria-hidden="true" />
+                My profile
+              </Dropdown.LinkItem>
+              <Dropdown.Item
+                disabled={signingOut}
+                onClick={logout}
+                className="flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-destructive outline-none data-disabled:opacity-50 data-highlighted:bg-destructive/10"
+              >
+                <LogOut size={16} aria-hidden="true" />
+                {signingOut ? "Logging out…" : "Logout"}
+              </Dropdown.Item>
             </Dropdown.Popup>
           </Dropdown.Positioner>
         </Dropdown.Portal>
       </Dropdown.Root>
     </>
   ) : (
-    <><Link href="/login" onClick={() => setMobileOpen(false)} className={cn(actionClass, "border border-border hover:bg-muted")}>Login</Link><Link href="/register" onClick={() => setMobileOpen(false)} className={cn(actionClass, "bg-orange-600 text-white hover:bg-orange-700")}>Register</Link></>
+    <>
+      <Link href="/login" className={buttonVariants({ variant: "outline" })}>
+        Login
+      </Link>
+      <Link href="/register" className={buttonVariants()}>
+        Register
+      </Link>
+    </>
   )
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur" onKeyDown={(event) => { if (event.key === "Escape" && mobileOpen) { setMobileOpen(false); mobileTrigger.current?.focus() } }}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300",
+        scrolled || mobileOpen
+          ? "border-border bg-background/90 shadow-sm shadow-espresso/5 backdrop-blur-md"
+          : "border-transparent bg-background"
+      )}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && mobileOpen) {
+          setMobileOpen(false)
+          mobileTrigger.current?.focus()
+        }
+      }}
+    >
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
         <Brand />
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">{navLinks()}</nav>
-        <div className="hidden items-center gap-2 lg:flex">{authActions}</div>
-        <button ref={mobileTrigger} type="button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen(!mobileOpen)} className="flex size-11 items-center justify-center rounded-lg border border-border hover:bg-muted focus-visible:outline-2 focus-visible:outline-orange-500 lg:hidden">{mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
+
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 rounded-full border border-border bg-card/70 p-1 lg:flex">
+          {navigation.map(({ label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isActive(href) ? "page" : undefined}
+              className={cn(
+                "rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-terracotta",
+                isActive(href)
+                  ? "bg-terracotta text-primary-foreground"
+                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+              )}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
+          {authActions}
+        </div>
+
+        <div className="flex items-center gap-1 lg:hidden">
+          <ThemeToggle />
+          <button
+            ref={mobileTrigger}
+            type="button"
+            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-terracotta"
+          >
+            {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
-      {mobileOpen && <div id="mobile-navigation" className="border-t border-border px-5 pb-5 lg:hidden"><nav aria-label="Mobile navigation" className="py-2">{navLinks(true)}</nav><div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">{authActions}</div></div>}
-      {error && <p role="alert" className="px-5 pb-3 text-center text-sm text-red-600">{error}</p>}
+
+      {mobileOpen && (
+        <div
+          id="mobile-navigation"
+          className="animate-in fade-in slide-in-from-top-2 border-t border-border px-5 pt-2 pb-6 duration-200 lg:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col py-2">
+            {navigation.map(({ label, href }) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isActive(href) ? "page" : undefined}
+                className={cn(
+                  "rounded-xl px-4 py-3 text-base font-semibold transition-colors",
+                  isActive(href)
+                    ? "bg-secondary text-terracotta"
+                    : "text-foreground hover:bg-secondary"
+                )}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
+            {authActions}
+          </div>
+        </div>
+      )}
     </header>
   )
 }

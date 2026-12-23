@@ -68,12 +68,12 @@ export function AuthForm({
               : error.message || "Check your details and try again."
           )
       } else {
-        toast.success(register ? "Welcome to CaterPro!" : "Welcome back!")
+        toast.success(register ? "Account created." : "Logged in.")
         window.location.assign(destination)
         return
       }
     } catch {
-      setError("Could not reach CaterPro. Check your connection and try again.")
+      setError("Could not reach Caterly. Check your connection and try again.")
     }
     setBusy("")
   }
@@ -107,8 +107,8 @@ export function AuthForm({
         </h1>
         <p className="mt-2 text-center text-sm text-muted-foreground">
           {register
-            ? "Join CaterPro as a customer."
-            : "Log in to your CaterPro account."}
+            ? "Sign up to book catering packages."
+            : "Log in to your Caterly account."}
         </p>
         <Button
           type="button"
@@ -193,7 +193,7 @@ export function AuthForm({
             </div>
             {register && (
               <p className="mt-2 text-xs font-normal text-muted-foreground">
-                Use {passwordMin}–{passwordMax} characters.
+                Use {passwordMin} to {passwordMax} characters.
               </p>
             )}
           </div>
@@ -206,7 +206,7 @@ export function AuthForm({
           </Button>
         </form>
         <p className="mt-6 text-center text-sm">
-          {register ? "Already have an account?" : "New to CaterPro?"}{" "}
+          {register ? "Already have an account?" : "New to Caterly?"}{" "}
           <Link
             className="font-bold text-terracotta hover:underline"
             href={register ? "/login" : "/register"}

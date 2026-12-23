@@ -28,11 +28,11 @@ const fontMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "CaterPro — Catering for the moments that matter",
-    template: "%s · CaterPro",
+    default: "Caterly | Book catering for your event",
+    template: "%s | Caterly",
   },
   description:
-    "Discover trusted caterers, compare fixed-price packages, and book catering for weddings, birthdays, and corporate events in one cozy place.",
+    "Compare fixed-price catering packages from local caterers and book for weddings, birthdays, and office events. Pay after the event.",
 }
 
 export default function RootLayout({
