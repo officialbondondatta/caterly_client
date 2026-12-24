@@ -6,7 +6,14 @@ import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
 import { Menu as Dropdown } from "@base-ui/react/menu"
 import { toast } from "sonner"
-import { ChevronDown, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react"
+import {
+  ChevronDown,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  UserRound,
+  X,
+} from "lucide-react"
 import { authClient } from "@/app/lib/auth-client"
 import { clearToken } from "@/app/lib/api"
 import { buttonVariants } from "@/components/ui/button"
@@ -14,6 +21,7 @@ import { cn } from "@/lib/utils"
 import { Brand } from "./brand"
 import { navigation } from "./navigation"
 import { ThemeToggle } from "./theme-toggle"
+import { NotificationBell } from "@/components/dashboard/notification-bell"
 
 export function Navbar() {
   const pathname = usePathname()
@@ -52,7 +60,9 @@ export function Navbar() {
   }
 
   function isActive(href: string) {
-    return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
+    return href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`)
   }
 
   const avatar = user && (
@@ -74,7 +84,10 @@ export function Navbar() {
   )
 
   const authActions = isPending ? (
-    <div role="status" className="h-11 w-36 animate-pulse rounded-full bg-muted">
+    <div
+      role="status"
+      className="h-11 w-36 animate-pulse rounded-full bg-muted"
+    >
       <span className="sr-only">Loading account</span>
     </div>
   ) : user ? (
@@ -90,16 +103,22 @@ export function Navbar() {
           className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card p-1 pr-3 transition-colors hover:border-terracotta/40 focus-visible:outline-2 focus-visible:outline-terracotta data-popup-open:border-terracotta/40"
         >
           {avatar}
-          <ChevronDown size={15} aria-hidden="true" className="text-muted-foreground" />
+          <ChevronDown
+            size={15}
+            aria-hidden="true"
+            className="text-muted-foreground"
+          />
         </Dropdown.Trigger>
         <Dropdown.Portal>
           <Dropdown.Positioner sideOffset={10} align="end" className="z-50">
-            <Dropdown.Popup className="w-64 origin-(--transform-origin) rounded-2xl border border-border bg-popover p-2 text-popover-foreground shadow-xl shadow-espresso/10 outline-none transition-[transform,opacity] data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
+            <Dropdown.Popup className="w-64 origin-(--transform-origin) rounded-2xl border border-border bg-popover p-2 text-popover-foreground shadow-xl shadow-espresso/10 transition-[transform,opacity] outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
               <div className="flex items-center gap-3 border-b border-border px-2 pt-2 pb-3">
                 {avatar}
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold">{user.name}</p>
-                  <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {user.email}
+                  </p>
                   {user.role && (
                     <span className="mt-1 inline-block rounded-full bg-accent px-2 py-0.5 text-[0.7rem] font-bold text-accent-foreground">
                       {user.role}
@@ -126,7 +145,7 @@ export function Navbar() {
               <Dropdown.Item
                 disabled={signingOut}
                 onClick={logout}
-                className="flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-destructive outline-none data-disabled:opacity-50 data-highlighted:bg-destructive/10"
+                className="flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-destructive outline-none data-highlighted:bg-destructive/10 data-disabled:opacity-50"
               >
                 <LogOut size={16} aria-hidden="true" />
                 {signingOut ? "Logging out…" : "Logout"}
@@ -165,7 +184,10 @@ export function Navbar() {
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
         <Brand />
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 rounded-full border border-border bg-card/70 p-1 lg:flex">
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-1 rounded-full border border-border bg-card/70 p-1 lg:flex"
+        >
           {navigation.map(({ label, href }) => (
             <Link
               key={href}
@@ -185,11 +207,13 @@ export function Navbar() {
 
         <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
+          {user && <NotificationBell />}
           {authActions}
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
           <ThemeToggle />
+          {user && <NotificationBell />}
           <button
             ref={mobileTrigger}
             type="button"
@@ -199,7 +223,11 @@ export function Navbar() {
             onClick={() => setMobileOpen(!mobileOpen)}
             className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-terracotta"
           >
-            {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            {mobileOpen ? (
+              <X size={20} aria-hidden="true" />
+            ) : (
+              <Menu size={20} aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -207,7 +235,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="animate-in fade-in slide-in-from-top-2 border-t border-border px-5 pt-2 pb-6 duration-200 lg:hidden"
+          className="animate-in border-t border-border px-5 pt-2 pb-6 duration-200 fade-in slide-in-from-top-2 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col py-2">
             {navigation.map(({ label, href }) => (

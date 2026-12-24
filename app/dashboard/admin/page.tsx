@@ -1,14 +1,15 @@
 import type { Metadata } from "next"
 import { requireRole } from "@/app/lib/session"
+import { PageHeader } from "@/components/dashboard/page-header"
 
-export const metadata: Metadata = { title: "Dashboard" }
+export const metadata: Metadata = { title: "Admin dashboard" }
 
 export default async function AdminOverview() {
   const user = await requireRole("Admin")
   return (
-    <section className="mx-auto max-w-6xl px-5 py-14">
-      <p className="text-sm font-semibold text-terracotta">Admin</p>
-      <h1 className="mt-1 font-heading text-4xl font-semibold">Hi, {user.name.split(" ")[0]}</h1>
-    </section>
+    <PageHeader
+      title={`Hi, ${user.name.split(" ")[0]}`}
+      description="Bookings, payments, caterers and customers across Caterly."
+    />
   )
 }
