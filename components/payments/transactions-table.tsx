@@ -42,7 +42,7 @@ export function TransactionsTable({
             <tr>
               <th className="px-4 py-3 font-semibold">Transaction</th>
               <th className="px-4 py-3 font-semibold">Package</th>
-              {who === "caterer" || who === "both" ? (
+              {who === "caterer" ? (
                 <th className="px-4 py-3 font-semibold">Caterer</th>
               ) : null}
               {who === "customer" || who === "both" ? (
@@ -77,13 +77,18 @@ export function TransactionsTable({
                   ) : (
                     <span className="font-semibold">{p.packageName}</span>
                   )}
+                  {who === "both" && p.manager && (
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      by {p.manager.businessName ?? p.manager.name}
+                    </p>
+                  )}
                   {p.failureReason && (
                     <p className="mt-1 max-w-xs text-xs text-muted-foreground">
                       {p.failureReason}
                     </p>
                   )}
                 </td>
-                {(who === "caterer" || who === "both") && (
+                {who === "caterer" && (
                   <td className="px-4 py-4">
                     {p.manager?.businessName ?? p.manager?.name ?? "-"}
                   </td>

@@ -521,3 +521,63 @@ export type AdminManagerDetail = {
 }
 
 export type AdminUserDetail = { user: AdminUser; bookings: AdminBookingRow[] }
+
+export type AdminBooking = {
+  _id: string
+  customerName: string
+  customerEmail: string
+  contactPhone: string
+  managerId: string
+  packageId: string
+  packageSnapshot: { name: string; image: string; businessName?: string }
+  eventType: EventType
+  eventDate: string
+  eventTime: string
+  location: string
+  guestCount: number
+  totalAmount: number
+  status: BookingStatus
+  paymentStatus: PaymentStatus
+  rejectionReason?: string
+  cancelReason?: string
+  createdAt: string
+}
+
+export type AdminBookingList = {
+  bookings: AdminBooking[]
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}
+
+export type AdminPackage = PackageCard & {
+  isAvailable: boolean
+  isVisible: boolean
+  isArchived: boolean
+  managerId: string
+  managerInactive?: boolean
+  createdAt: string
+}
+
+export type AdminPackageList = {
+  packages: AdminPackage[]
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}
+
+export type AdminReview = Testimonial & {
+  isVisible: boolean
+  bookingId: string
+  managerId: string
+}
+
+export type AdminReviewList = {
+  reviews: AdminReview[]
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}
