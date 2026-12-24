@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
 import { HideOnDashboard } from "@/components/layout/hide-on-dashboard"
+import { AssistantWidget } from "@/components/assistant/assistant-widget"
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -69,6 +70,7 @@ export default function RootLayout({
               <Footer />
             </HideOnDashboard>
           </div>
+          <AssistantWidget />
           <Toaster />
         </ThemeProvider>
       </body>
