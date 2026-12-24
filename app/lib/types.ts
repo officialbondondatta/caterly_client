@@ -115,3 +115,51 @@ export type Quote = {
   totalAmount: number
   minGuests: number
 }
+
+export const BOOKING_STATUSES = [
+  "Pending",
+  "Confirmed",
+  "Preparation",
+  "In Progress",
+  "Completed",
+  "Rejected",
+  "Cancelled",
+] as const
+export type BookingStatus = (typeof BOOKING_STATUSES)[number]
+export type PaymentStatus =
+  "Unpaid" | "Pending" | "Paid" | "Failed" | "Refunded"
+
+export type UpcomingBooking = {
+  _id: string
+  packageSnapshot: { name: string; image: string; businessName?: string }
+  eventType: EventType
+  eventDate: string
+  eventTime: string
+  location: string
+  guestCount: number
+  totalAmount: number
+  status: BookingStatus
+}
+
+export type MonthPoint = { month: string; label: string }
+
+export type CustomerStats = {
+  totals: {
+    bookings: number
+    upcoming: number
+    completed: number
+    spent: number
+    paidEvents: number
+    guestsServed: number
+  }
+  awaitingPayment: { count: number; amount: number }
+  byStatus: Record<BookingStatus, number>
+  byEventType: Record<EventType, number>
+  monthlySpending: (MonthPoint & { spent: number; events: number })[]
+  upcoming: UpcomingBooking[]
+  toReview: {
+    _id: string
+    packageSnapshot: { name: string; image: string }
+    eventDate: string
+  }[]
+}
