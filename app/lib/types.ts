@@ -245,3 +245,36 @@ export type BookingDetail = BookingSummary & {
     createdAt: string
   } | null
 }
+
+export const TRANSACTION_STATUSES = [
+  "Paid",
+  "Pending",
+  "Failed",
+  "Refunded",
+] as const
+export type TransactionStatus = (typeof TRANSACTION_STATUSES)[number]
+
+export type Transaction = {
+  _id: string
+  transactionId: string
+  bookingId: string
+  customerName: string
+  customerEmail?: string
+  packageName: string
+  amount: number
+  currency: string
+  method?: string
+  status: TransactionStatus
+  failureReason?: string
+  paidAt?: string | null
+  createdAt: string
+  manager?: { _id: string; name: string; businessName?: string }
+}
+
+export type TransactionList = {
+  payments: Transaction[]
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}

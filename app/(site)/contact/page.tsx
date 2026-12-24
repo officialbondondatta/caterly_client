@@ -92,7 +92,7 @@ export default async function ContactPage({
                     {href ? (
                       <a
                         href={href}
-                        className="font-semibold break-words hover:text-terracotta hover:underline"
+                        className="font-semibold wrap-break-word hover:text-terracotta hover:underline"
                       >
                         {value}
                       </a>

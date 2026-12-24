@@ -20,6 +20,7 @@ import { CancelBookingButton } from "@/components/bookings/cancel-booking-button
 import { PayButton } from "@/components/bookings/pay-button"
 import { ProgressTracker } from "@/components/bookings/progress-tracker"
 import { StatusBadge, bookingLabel } from "@/components/bookings/status-badge"
+import { PaymentToast } from "@/components/payments/payment-toast"
 import { PackageMenu } from "@/components/packages/package-menu"
 import { Stars } from "@/components/reviews/review-parts"
 
@@ -37,9 +38,11 @@ const historyLabel: Record<string, string> = {
 
 export default async function CustomerBookingPage({
   params,
+  searchParams,
 }: PageProps<"/dashboard/customer/bookings/[id]">) {
   await requireRole("Customer")
   const { id } = await params
+  const { checkout } = await searchParams
   const result = await serverFetch<{ booking: BookingDetail }>(
     `/api/bookings/${id}`,
     { auth: true }
@@ -55,6 +58,18 @@ export default async function CustomerBookingPage({
 
   return (
     <>
+      {checkout === "failed" && (
+        <PaymentToast
+          tone="error"
+          message="Checkout couldn't be opened. Try again in a moment."
+        />
+      )}
+      {checkout === "unavailable" && (
+        <PaymentToast
+          tone="info"
+          message="This booking can't be paid right now. Its status may have changed."
+        />
+      )}
       <Link
         href="/dashboard/customer/bookings"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground"
@@ -177,7 +192,7 @@ export default async function CustomerBookingPage({
                 <li key={`${h.status}-${h.at}-${i}`} className="relative">
                   <span
                     aria-hidden
-                    className="absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full bg-terracotta"
+                    className="absolute top-1.5 left-[-1.6rem] size-2.5 rounded-full bg-terracotta"
                   />
                   <p className="font-semibold">
                     {historyLabel[h.status] ?? h.status}
@@ -192,7 +207,7 @@ export default async function CustomerBookingPage({
           </section>
         </div>
 
-        <aside className="order-first space-y-6 xl:sticky xl:top-24 xl:order-none xl:self-start">
+        <aside className="order-first space-y-6 xl:sticky xl:top-24 xl:order-0 xl:self-start">
           <section className="rounded-3xl border border-border bg-card p-5 sm:p-6">
             <h2 className="font-heading text-xl font-semibold">Price</h2>
             <dl className="mt-4 space-y-2.5 text-sm">
@@ -328,7 +343,7 @@ function Detail({
       <Icon aria-hidden size={18} className="mt-0.5 shrink-0 text-terracotta" />
       <div className="min-w-0">
         <dt className="text-sm text-muted-foreground">{label}</dt>
-        <dd className="font-semibold break-words">{value}</dd>
+        <dd className="font-semibold wrap-break-word">{value}</dd>
       </div>
     </div>
   )
