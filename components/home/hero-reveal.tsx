@@ -31,6 +31,12 @@ export function HeroReveal({ children }: { children: React.ReactNode }) {
   )
 }
 
-export function HeroRevealItem({ children, fade = true }: { children: React.ReactNode; fade?: boolean }) {
+export function HeroRevealItem({
+  children,
+  fade = true,
+}: {
+  children: React.ReactNode
+  fade?: boolean
+}) {
   return <motion.div variants={fade ? item : slide}>{children}</motion.div>
 }

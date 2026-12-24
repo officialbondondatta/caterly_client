@@ -12,16 +12,31 @@ const ease = [0.22, 1, 0.36, 1] as const
 
 // Three photos of featured packages, stacked like plates on a table.
 const frames = [
-  { className: "left-0 top-6 w-[62%] aspect-[4/5] -rotate-3 z-10", delay: 0.15 },
+  {
+    className: "left-0 top-6 w-[62%] aspect-[4/5] -rotate-3 z-10",
+    delay: 0.15,
+  },
   { className: "right-0 top-0 w-[46%] aspect-square rotate-4", delay: 0.3 },
-  { className: "right-[6%] bottom-0 w-[50%] aspect-[5/4] -rotate-2 z-20", delay: 0.45 },
+  {
+    className: "right-[6%] bottom-0 w-[50%] aspect-[5/4] -rotate-2 z-20",
+    delay: 0.45,
+  },
 ]
 
 export function HeroVisual({ packages }: { packages: PackageCard[] }) {
   const reduce = useReducedMotion()
   const lead = packages[0]
   const float = (y: number, duration: number) =>
-    reduce ? {} : { animate: { y: [0, y, 0] }, transition: { duration, repeat: Infinity, ease: "easeInOut" as const } }
+    reduce
+      ? {}
+      : {
+          animate: { y: [0, y, 0] },
+          transition: {
+            duration,
+            repeat: Infinity,
+            ease: "easeInOut" as const,
+          },
+        }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -40,7 +55,11 @@ export function HeroVisual({ packages }: { packages: PackageCard[] }) {
               )}
             >
               {pkg ? (
-                <Link href={`/packages/${pkg._id}`} className="group block size-full" aria-label={pkg.name}>
+                <Link
+                  href={`/packages/${pkg._id}`}
+                  className="group block size-full"
+                  aria-label={pkg.name}
+                >
                   <Image
                     src={pkg.image}
                     alt={pkg.name}
@@ -69,13 +88,23 @@ export function HeroVisual({ packages }: { packages: PackageCard[] }) {
               {...float(-8, 5)}
               className="max-w-60 rounded-2xl border border-border bg-card/95 p-4 shadow-xl shadow-espresso/10 backdrop-blur"
             >
-              <p className="text-xs font-semibold text-olive">{lead.businessName}</p>
-              <p className="mt-0.5 leading-snug font-heading font-semibold">{lead.name}</p>
+              <p className="text-xs font-semibold text-olive">
+                {lead.businessName}
+              </p>
+              <p className="mt-0.5 font-heading leading-snug font-semibold">
+                {lead.name}
+              </p>
               <div className="mt-2 flex items-center justify-between gap-3 text-sm">
-                <span className="font-semibold text-terracotta">{bdt(lead.pricePerPerson)}</span>
+                <span className="font-semibold text-terracotta">
+                  {bdt(lead.pricePerPerson)}
+                </span>
                 {lead.rating?.count ? (
                   <span className="inline-flex items-center gap-1 text-muted-foreground">
-                    <Star aria-hidden size={14} className="fill-honey text-honey" />
+                    <Star
+                      aria-hidden
+                      size={14}
+                      className="fill-honey text-honey"
+                    />
                     {lead.rating.average.toFixed(1)}
                   </span>
                 ) : (

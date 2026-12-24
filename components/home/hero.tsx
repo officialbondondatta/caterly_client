@@ -11,16 +11,30 @@ import { HeroVisual } from "./hero-visual"
 export async function Hero() {
   // Each call fails soft: the hero still renders if the API is down.
   const [featured, categories, list, range] = await Promise.all([
-    serverApi<{ packages: PackageCard[] }>("/api/packages/featured", { revalidate: 300 }),
-    serverApi<{ categories: Category[] }>("/api/categories", { revalidate: 300 }),
-    serverApi<PackageList>("/api/packages", { query: { limit: 24 }, revalidate: 300 }),
-    serverApi<{ min: number; max: number }>("/api/packages/price-range", { revalidate: 300 }),
+    serverApi<{ packages: PackageCard[] }>("/api/packages/featured", {
+      revalidate: 300,
+    }),
+    serverApi<{ categories: Category[] }>("/api/categories", {
+      revalidate: 300,
+    }),
+    serverApi<PackageList>("/api/packages", {
+      query: { limit: 24 },
+      revalidate: 300,
+    }),
+    serverApi<{ min: number; max: number }>("/api/packages/price-range", {
+      revalidate: 300,
+    }),
   ])
 
-  const caterers = new Set(list?.packages.map((p) => p.businessName).filter(Boolean)).size
+  const caterers = new Set(
+    list?.packages.map((p) => p.businessName).filter(Boolean)
+  ).size
   const stats = [
     list && { value: count(list.total), label: "packages" },
-    caterers > 0 && { value: count(caterers), label: caterers === 1 ? "caterer" : "caterers" },
+    caterers > 0 && {
+      value: count(caterers),
+      label: caterers === 1 ? "caterer" : "caterers",
+    },
     range?.min && { value: `from ${bdt(range.min)}`, label: "per guest" },
   ].filter(Boolean) as { value: string; label: string }[]
 
@@ -46,8 +60,9 @@ export async function Hero() {
           </HeroRevealItem>
           <HeroRevealItem fade={false}>
             <p className="mt-6 max-w-xl text-lg leading-8 text-pretty text-muted-foreground">
-              Compare fixed-price packages for weddings, birthdays and office events. Check the menu, send a booking
-              request, and pay once the event is done.
+              Compare fixed-price packages for weddings, birthdays and office
+              events. Check the menu, send a booking request, and pay once the
+              event is done.
             </p>
           </HeroRevealItem>
 
@@ -57,7 +72,11 @@ export async function Hero() {
               role="search"
               className="mt-9 flex max-w-xl items-center gap-2 rounded-full border border-border bg-card p-2 shadow-lg shadow-espresso/5 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/20"
             >
-              <Search aria-hidden size={20} className="ml-3 shrink-0 text-muted-foreground" />
+              <Search
+                aria-hidden
+                size={20}
+                className="ml-3 shrink-0 text-muted-foreground"
+              />
               <label htmlFor="hero-search" className="sr-only">
                 Search packages
               </label>
@@ -68,7 +87,10 @@ export async function Hero() {
                 placeholder="Try kacchi, BBQ or office lunch"
                 className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none placeholder:text-muted-foreground/70"
               />
-              <button type="submit" className={buttonVariants({ className: "shrink-0" })}>
+              <button
+                type="submit"
+                className={buttonVariants({ className: "shrink-0" })}
+              >
                 Search
               </button>
             </Form>
@@ -76,7 +98,10 @@ export async function Hero() {
 
           {categories?.categories.length ? (
             <HeroRevealItem>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Browse by category">
+              <ul
+                className="mt-5 flex flex-wrap gap-2"
+                aria-label="Browse by category"
+              >
                 {categories.categories.map((c) => (
                   <li key={c._id}>
                     <Link
@@ -97,7 +122,9 @@ export async function Hero() {
                 {stats.map((s) => (
                   <div key={s.label} className="flex flex-col-reverse">
                     <dt className="text-sm text-muted-foreground">{s.label}</dt>
-                    <dd className="font-heading text-2xl font-semibold">{s.value}</dd>
+                    <dd className="font-heading text-2xl font-semibold">
+                      {s.value}
+                    </dd>
                   </div>
                 ))}
               </dl>

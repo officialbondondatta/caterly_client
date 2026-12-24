@@ -30,3 +30,16 @@ export type PackageList = {
   limit: number
   totalPages: number
 }
+
+export type Testimonial = {
+  _id: string
+  packageId: string
+  customerName: string
+  customerImage?: string | null
+  packageName: string
+  businessName: string
+  eventType: string
+  rating: number
+  comment: string
+  createdAt: string
+}
