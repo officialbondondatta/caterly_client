@@ -248,6 +248,37 @@ export type BookingSummary = {
   updatedAt: string
 }
 
+export type ManagerBooking = Omit<BookingSummary, "updatedAt"> & {
+  customerName: string
+  customerEmail: string
+  contactPhone: string
+  specialRequests?: string
+}
+
+export type ManagerBookingList = {
+  bookings: ManagerBooking[]
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}
+
+export type ManagerEvent = Omit<
+  ManagerBooking,
+  "packageId" | "pricePerPerson" | "createdAt"
+> & {
+  statusHistory: StatusChange[]
+  nextStatus: "Preparation" | "In Progress" | "Completed" | null
+}
+
+export type ManagerEventList = {
+  events: ManagerEvent[]
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}
+
 export type BookingList = {
   bookings: BookingSummary[]
   total: number
