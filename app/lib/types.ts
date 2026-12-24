@@ -1,3 +1,5 @@
+import type { Role } from "./roles"
+
 export type Category = {
   _id: string
   name: string
@@ -457,3 +459,65 @@ export type PaymentSummary = {
     }[]
   }
 }
+
+export type AdminAccount = {
+  _id: string
+  name: string
+  email: string
+  image?: string | null
+  phone?: string
+  role: Role
+  isActive?: boolean
+  createdAt: string
+}
+
+export type AdminManager = AdminAccount & {
+  businessName?: string
+  businessDescription?: string
+  businessPhone?: string
+  businessAddress?: string
+  businessImage?: string
+  packageCount: number
+  bookingCount: number
+  completedEvents: number
+  revenue: number
+}
+
+export type AdminUser = AdminAccount & {
+  bookingCount: number
+  totalSpent: number
+  lastBookingAt?: string
+}
+
+export type AdminUserList = {
+  users: AdminUser[]
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}
+
+export type AdminBookingRow = {
+  _id: string
+  packageSnapshot: { name: string; businessName?: string }
+  customerName?: string
+  eventType?: EventType
+  eventDate: string
+  guestCount: number
+  totalAmount: number
+  status: BookingStatus
+  paymentStatus: PaymentStatus
+  createdAt: string
+}
+
+export type AdminManagerDetail = {
+  manager: AdminManager
+  packages: (PackageCard & {
+    isAvailable: boolean
+    isVisible: boolean
+    isArchived?: boolean
+  })[]
+  bookings: AdminBookingRow[]
+}
+
+export type AdminUserDetail = { user: AdminUser; bookings: AdminBookingRow[] }
