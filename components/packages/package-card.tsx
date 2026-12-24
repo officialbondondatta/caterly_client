@@ -5,7 +5,13 @@ import { bdt, count } from "@/app/lib/format"
 import type { PackageCard as PackageCardData } from "@/app/lib/types"
 import { cn } from "@/lib/utils"
 
-export function PackageCard({ pkg, className }: { pkg: PackageCardData; className?: string }) {
+export function PackageCard({
+  pkg,
+  className,
+}: {
+  pkg: PackageCardData
+  className?: string
+}) {
   const rated = (pkg.rating?.count ?? 0) > 0
   return (
     <article
@@ -31,18 +37,24 @@ export function PackageCard({ pkg, className }: { pkg: PackageCardData; classNam
             </span>
           )}
           {pkg.isFeatured && (
-            <span className="rounded-full bg-honey px-3 py-1 text-xs font-bold text-ink">Featured</span>
+            <span className="rounded-full bg-honey px-3 py-1 text-xs font-bold text-ink">
+              Featured
+            </span>
           )}
         </div>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-3 text-sm">
-          <span className="truncate font-semibold text-olive">{pkg.businessName}</span>
+          <span className="truncate font-semibold text-olive">
+            {pkg.businessName}
+          </span>
           {rated ? (
             <span className="inline-flex shrink-0 items-center gap-1 text-muted-foreground">
               <Star aria-hidden size={15} className="fill-honey text-honey" />
-              <span className="font-semibold text-foreground">{pkg.rating!.average.toFixed(1)}</span>
+              <span className="font-semibold text-foreground">
+                {pkg.rating!.average.toFixed(1)}
+              </span>
               <span>({pkg.rating!.count})</span>
             </span>
           ) : (
@@ -59,7 +71,9 @@ export function PackageCard({ pkg, className }: { pkg: PackageCardData; classNam
             {pkg.name}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">{pkg.description}</p>
+        <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">
+          {pkg.description}
+        </p>
 
         <ul className="mt-4 mb-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <li className="inline-flex items-center gap-1.5">
@@ -76,8 +90,12 @@ export function PackageCard({ pkg, className }: { pkg: PackageCardData; classNam
 
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-border/70 pt-4">
           <p>
-            <span className="font-heading text-2xl font-semibold text-terracotta">{bdt(pkg.pricePerPerson)}</span>
-            <span className="ml-1 text-sm text-muted-foreground">per guest</span>
+            <span className="font-heading text-2xl font-semibold text-terracotta">
+              {bdt(pkg.pricePerPerson)}
+            </span>
+            <span className="ml-1 text-sm text-muted-foreground">
+              per guest
+            </span>
           </p>
           <span
             aria-hidden
