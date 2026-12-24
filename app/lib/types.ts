@@ -163,3 +163,34 @@ export type CustomerStats = {
     eventDate: string
   }[]
 }
+
+export type BookingSummary = {
+  _id: string
+  packageId: string
+  packageSnapshot: {
+    name: string
+    image: string
+    businessName?: string
+    categoryName?: string
+  }
+  customerName?: string
+  eventType: EventType
+  eventDate: string
+  eventTime: string
+  location: string
+  guestCount: number
+  pricePerPerson: number
+  totalAmount: number
+  status: BookingStatus
+  paymentStatus: PaymentStatus
+  createdAt: string
+  updatedAt: string
+}
+
+export type BookingList = {
+  bookings: BookingSummary[]
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}
