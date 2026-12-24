@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils"
+
 // Card frame for a chart, with the same numbers as a table for anyone who can't read the chart.
 export function ChartCard({
   title,
@@ -7,7 +9,7 @@ export function ChartCard({
 }: {
   title: string
   description?: string
-  table: { columns: [string, string]; rows: [string, string][] }
+  table: { columns: string[]; rows: string[][] }
   children: React.ReactNode
 }) {
   return (
@@ -24,17 +26,30 @@ export function ChartCard({
         <table className="mt-3 w-full text-left">
           <thead>
             <tr className="border-b border-border text-muted-foreground">
-              <th className="py-1.5 font-semibold">{table.columns[0]}</th>
-              <th className="py-1.5 text-right font-semibold">
-                {table.columns[1]}
-              </th>
+              {table.columns.map((column, i) => (
+                <th
+                  key={column}
+                  className={cn("py-1.5 font-semibold", i > 0 && "text-right")}
+                >
+                  {column}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
-            {table.rows.map(([a, b]) => (
-              <tr key={a} className="border-b border-border/60 last:border-0">
-                <td className="py-1.5">{a}</td>
-                <td className="py-1.5 text-right tabular-nums">{b}</td>
+            {table.rows.map((row) => (
+              <tr
+                key={row[0]}
+                className="border-b border-border/60 last:border-0"
+              >
+                {row.map((cell, i) => (
+                  <td
+                    key={i}
+                    className={cn("py-1.5", i > 0 && "text-right tabular-nums")}
+                  >
+                    {cell}
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>

@@ -164,6 +164,46 @@ export type CustomerStats = {
   }[]
 }
 
+export type ManagerStats = {
+  totals: {
+    bookings: number
+    pendingRequests: number
+    upcomingEvents: number
+    ongoingEvents: number
+    completedEvents: number
+    revenue: number
+    paidEvents: number
+    guestsServed: number
+    acceptanceRate: number
+  }
+  awaitingPayment: { count: number; amount: number }
+  packages: { total: number; available: number; paused: number; hidden: number }
+  rating: { average: number; count: number }
+  byStatus: Record<BookingStatus, number>
+  byEventType: Record<EventType, number>
+  monthlyRevenue: (MonthPoint & { revenue: number; events: number })[]
+  monthlyRequests: (MonthPoint & { requests: number; accepted: number })[]
+  topPackages: {
+    packageId: string
+    name: string
+    bookings: number
+    guests: number
+    revenue: number
+  }[]
+  upcoming: (UpcomingBooking & { customerName: string })[]
+  recentRequests: (UpcomingBooking & {
+    customerName: string
+    createdAt: string
+  })[]
+}
+
+export type ManagerReviews = {
+  reviews: PackageReview[]
+  total: number
+  average: number
+  count: number
+}
+
 export type BookingSummary = {
   _id: string
   packageId: string
