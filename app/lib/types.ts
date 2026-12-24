@@ -218,6 +218,73 @@ export type ManagerStats = {
   })[]
 }
 
+export type AdminStats = {
+  totals: {
+    users: number
+    customers: number
+    managers: number
+    admins: number
+    inactiveUsers: number
+    packages: number
+    categories: number
+    bookings: number
+    completedEvents: number
+    revenue: number
+    paidTransactions: number
+    averageOrder: number
+    refunded: number
+  }
+  packages: {
+    total: number
+    listed: number
+    hidden: number
+    featured: number
+    archived: number
+    averagePrice: number
+  }
+  awaitingPayment: { count: number; amount: number }
+  byStatus: Record<BookingStatus, number>
+  byEventType: Record<EventType, number>
+  monthlyRevenue: (MonthPoint & { revenue: number; transactions: number })[]
+  monthlyBookings: (MonthPoint & {
+    bookings: number
+    guests: number
+    value: number
+  })[]
+  monthlySignups: (MonthPoint & { signups: number; customers: number })[]
+  topPackages: {
+    packageId: string
+    name: string
+    businessName?: string
+    bookings: number
+    revenue: number
+  }[]
+  byCategory: { name: string; bookings: number; revenue: number }[]
+  byManager: {
+    managerId: string
+    name: string
+    businessName?: string
+    isActive: boolean
+    bookings: number
+    completed: number
+    pending: number
+    revenue: number
+    rating: number
+    reviews: number
+  }[]
+  recentBookings: {
+    _id: string
+    customerName: string
+    packageSnapshot: { name: string; businessName?: string }
+    eventDate: string
+    guestCount: number
+    totalAmount: number
+    status: BookingStatus
+    paymentStatus: PaymentStatus
+    createdAt: string
+  }[]
+}
+
 export type ManagerReviews = {
   reviews: PackageReview[]
   total: number

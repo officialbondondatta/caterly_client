@@ -34,11 +34,18 @@ const short = (n: number) =>
 export function MonthlyBarChart({
   data,
   unit = "money",
+  noun,
 }: {
   data: { label: string; month: string; value: number; events?: number }[]
   unit?: "money" | "count"
+  noun?: [one: string, many: string]
 }) {
-  const format = unit === "money" ? bdt : count
+  const format = (n: number) =>
+    unit === "money"
+      ? bdt(n)
+      : noun
+        ? `${count(n)} ${n === 1 ? noun[0] : noun[1]}`
+        : count(n)
   return (
     <div className="h-64">
       <ResponsiveContainer width="100%" height="100%">
@@ -104,8 +111,10 @@ export function MonthlyBarChart({
 
 export function CategoryBarChart({
   data,
+  labelWidth = 92,
 }: {
   data: { label: string; value: number }[]
+  labelWidth?: number
 }) {
   return (
     <div>
@@ -123,7 +132,7 @@ export function CategoryBarChart({
             tickLine={false}
             axisLine={false}
             tick={{ ...axis, fill: "var(--color-foreground)" }}
-            width={92}
+            width={labelWidth}
           />
           <Tooltip
             cursor={{ fill: "var(--color-muted)", stroke: "none" }}
