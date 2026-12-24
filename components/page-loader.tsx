@@ -1,6 +1,6 @@
 import { CookingPot } from "lucide-react"
 
-// Used by loading.tsx files on public routes.
+// Used by the payment pages while Stripe checks the session.
 export function PageLoader() {
   return (
     <div role="status" className="grid min-h-[60vh] place-items-center">

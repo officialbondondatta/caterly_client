@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers"
 import { ObjectId } from "mongodb"
-import { db } from "@/app/lib/auth"
+import { connectMongoDB } from "@/app/lib/mongodb"
 import {
   isTopic,
   type ContactField,
@@ -77,6 +77,7 @@ export async function sendContactMessage(
   }
 
   try {
+    const db = await connectMongoDB()
     await db.collection("contactMessages").insertOne({
       ...values,
       phone: values.phone || null,

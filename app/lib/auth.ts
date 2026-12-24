@@ -1,18 +1,18 @@
 import { betterAuth } from "better-auth"
 import { APIError, createAuthMiddleware } from "better-auth/api"
 import { jwt } from "better-auth/plugins"
-import { MongoClient, ObjectId } from "mongodb"
+import { ObjectId } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
+import { connectMongoDB, dbName, mongoClient } from "./mongodb"
 import { profileError, passwordMin, passwordMax } from "./profile"
 
-const client = new MongoClient(process.env.MONGODB_URI!)
-export const db = client.db(process.env.MONGODB_DB || "caterly")
+const db = mongoClient.db(dbName)
 
 const appUrl = process.env.BETTER_AUTH_URL!
 
 export const auth = betterAuth({
   baseURL: appUrl,
-  database: mongodbAdapter(db, { client }),
+  database: mongodbAdapter(db, { client: mongoClient }),
   user: {
     additionalFields: {
       role: {
@@ -36,6 +36,8 @@ export const auth = betterAuth({
   },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
+      // Runs before every auth endpoint, including auth.api.getSession() on the server.
+      await connectMongoDB()
       if (
         ctx.path === "/sign-up/email" &&
         typeof ctx.body?.password === "string" &&
@@ -55,7 +57,12 @@ export const auth = betterAuth({
           if (message) throw new APIError("BAD_REQUEST", { message })
           // Never trust a role from the request. Managers and admins are promoted by an admin.
           return {
-            data: { ...user, name: user.name.trim(), role: "Customer", isActive: true },
+            data: {
+              ...user,
+              name: user.name.trim(),
+              role: "Customer",
+              isActive: true,
+            },
           }
         },
       },
@@ -67,7 +74,10 @@ export const auth = betterAuth({
           if (!ObjectId.isValid(userId)) return
           const owner = await db
             .collection("user")
-            .findOne({ _id: new ObjectId(userId) }, { projection: { isActive: 1 } })
+            .findOne(
+              { _id: new ObjectId(userId) },
+              { projection: { isActive: 1 } }
+            )
           if (owner?.isActive === false) {
             throw new APIError("FORBIDDEN", {
               message: "This account has been deactivated. Contact support.",
