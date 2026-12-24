@@ -18,7 +18,7 @@ export function Footer() {
               Newsletter
             </p>
             <h2 className="font-heading text-3xl font-medium text-linen">
-              New packages and seasonal offers, once a month.
+              New catering packages, once a month.
             </h2>
           </div>
           <Newsletter />
@@ -29,8 +29,7 @@ export function Footer() {
             <Brand tone="light" />
             <p className="mt-5 max-w-xs text-sm leading-7 text-linen/65">
               Caterly lists catering packages from verified local caterers.
-              Prices are fixed per guest, and you pay once the event is
-              done.
+              Prices are fixed per guest, and you pay once the event is done.
             </p>
             <ul className="mt-6 flex gap-2" aria-label="Social media">
               {contact.socials.map(({ label, href, icon: Icon }) => (
@@ -85,30 +84,52 @@ export function Footer() {
             </h3>
             <address className="space-y-4 text-sm text-linen/65 not-italic">
               <p className="flex items-start gap-3">
-                <MapPin size={17} className="mt-0.5 shrink-0 text-honey" aria-hidden="true" />
+                <MapPin
+                  size={17}
+                  className="mt-0.5 shrink-0 text-honey"
+                  aria-hidden="true"
+                />
                 {contact.address}
               </p>
               <p className="flex items-center gap-3">
-                <Phone size={17} className="shrink-0 text-honey" aria-hidden="true" />
-                <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className={linkClass}>
+                <Phone
+                  size={17}
+                  className="shrink-0 text-honey"
+                  aria-hidden="true"
+                />
+                <a
+                  href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                  className={linkClass}
+                >
                   {contact.phone}
                 </a>
               </p>
               <p className="flex items-center gap-3">
-                <Mail size={17} className="shrink-0 text-honey" aria-hidden="true" />
-                <a href={`mailto:${contact.email}`} className={`${linkClass} break-all`}>
+                <Mail
+                  size={17}
+                  className="shrink-0 text-honey"
+                  aria-hidden="true"
+                />
+                <a
+                  href={`mailto:${contact.email}`}
+                  className={`${linkClass} break-all`}
+                >
                   {contact.email}
                 </a>
               </p>
               <p className="flex items-center gap-3">
-                <Clock size={17} className="shrink-0 text-honey" aria-hidden="true" />
+                <Clock
+                  size={17}
+                  className="shrink-0 text-honey"
+                  aria-hidden="true"
+                />
                 {contact.hours}
               </p>
             </address>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-linen/10 py-6 text-xs text-linen/50 sm:flex-row">
+        <div className="flex flex-col gap-3 border-t border-linen/10 pt-6 pb-24 text-xs text-linen/50 sm:flex-row sm:pb-6">
           <p>© {new Date().getFullYear()} Caterly. All rights reserved.</p>
         </div>
       </div>

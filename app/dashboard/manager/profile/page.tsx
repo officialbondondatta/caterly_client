@@ -24,7 +24,7 @@ export default async function ManagerProfilePage() {
         title="Business profile"
         description="Your business details and your own contact details."
       />
-      <div className="mt-8 grid items-start gap-6 xl:grid-cols-[1fr_20rem]">
+      <div className="mt-8 grid items-start gap-6 *:min-w-0 xl:grid-cols-[1fr_20rem]">
         <div className="space-y-6">
           <BusinessForm business={profile} />
           <ProfileForm user={{ ...user, phone: profile.phone ?? user.phone }} />

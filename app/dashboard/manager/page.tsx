@@ -146,7 +146,7 @@ export default async function ManagerOverview() {
         </div>
       )}
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-3 *:min-w-0 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <StatTile
           icon={Inbox}
           label="Pending requests"
@@ -185,7 +185,7 @@ export default async function ManagerOverview() {
         />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-6 grid gap-6 *:min-w-0 xl:grid-cols-3">
         <div className="xl:col-span-2">
           <ChartCard
             title="Earnings by month"
@@ -222,7 +222,7 @@ export default async function ManagerOverview() {
         </ChartCard>
       </div>
 
-      <div className="mt-6 grid items-start gap-6 xl:grid-cols-3">
+      <div className="mt-6 grid items-start gap-6 *:min-w-0 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
           <Panel
             title="New requests"

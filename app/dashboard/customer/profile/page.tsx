@@ -15,7 +15,7 @@ export default async function CustomerProfilePage() {
         title="Profile"
         description="Your name, photo and phone number. Caterers see these on your booking requests."
       />
-      <div className="mt-8 grid items-start gap-6 xl:grid-cols-[1fr_20rem]">
+      <div className="mt-8 grid items-start gap-6 *:min-w-0 xl:grid-cols-[1fr_20rem]">
         <ProfileForm user={user} />
         <AccountCard
           user={user}

@@ -86,7 +86,7 @@ export default async function AdminReviewsPage({
           <p className="mt-6 text-sm text-muted-foreground">
             {count(data.total)} {data.total === 1 ? "review" : "reviews"}
           </p>
-          <ul className="mt-3 grid gap-4 xl:grid-cols-2">
+          <ul className="mt-3 grid gap-4 *:min-w-0 xl:grid-cols-2">
             {data.reviews.map((r) => (
               <li
                 key={r._id}

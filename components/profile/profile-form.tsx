@@ -95,7 +95,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
       className="rounded-3xl border border-border bg-card p-6 sm:p-8"
     >
       <h2 className="font-heading text-2xl font-semibold">Your details</h2>
-      <div className="mt-6 grid gap-6">
+      <div className="mt-6 grid gap-6 *:min-w-0">
         <PhotoPicker
           key={pickerKey}
           current={user.image}
@@ -108,7 +108,7 @@ export function ProfileForm({ user }: { user: ProfileUser }) {
           </p>
         )}
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 *:min-w-0 sm:grid-cols-2">
           <Field id="profile-name" label="Full name" error={errors.name}>
             <input
               id="profile-name"
@@ -201,7 +201,7 @@ function Field({
     <div className={className}>
       <label
         htmlFor={id}
-        className="flex items-baseline justify-between gap-3 text-sm font-semibold"
+        className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm font-semibold"
       >
         {label}
         {hint && (

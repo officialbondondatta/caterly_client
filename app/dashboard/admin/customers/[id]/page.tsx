@@ -95,7 +95,7 @@ export default async function AdminCustomerPage({
 
       {!isCaterer && (
         <>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 *:min-w-0 sm:grid-cols-3">
             <StatTile
               icon={BookOpenCheck}
               label="Bookings"

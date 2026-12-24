@@ -131,7 +131,8 @@ export function BookingForm({
 
   const set = (field: Field) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [field]: e.target.value }))
-    if (errors[field]) setErrors((current) => ({ ...current, [field]: undefined }))
+    if (errors[field])
+      setErrors((current) => ({ ...current, [field]: undefined }))
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -314,7 +315,7 @@ export function BookingForm({
             <Label
               field="contactPhone"
               label="Contact number"
-              hint="The caterer calls this number about the event"
+              hint="The caterer calls this number"
               error={errors.contactPhone}
             >
               <input
@@ -381,7 +382,7 @@ export function BookingForm({
               <dt className="font-semibold">Total</dt>
               <dd className="font-heading text-2xl font-semibold text-terracotta">
                 {!guestsValid ? (
-                  <span className="text-base text-muted-foreground">
+                  <span className="font-sans text-base font-normal text-muted-foreground">
                     Check guests
                   </span>
                 ) : quote.status === "loading" ? (
@@ -392,7 +393,7 @@ export function BookingForm({
                 ) : quote.status === "ok" ? (
                   bdt(quote.quote.totalAmount)
                 ) : (
-                  <span className="text-sm text-destructive">
+                  <span className="block max-w-56 text-right font-sans text-sm leading-5 font-normal text-destructive">
                     {quote.message}
                   </span>
                 )}
@@ -440,9 +441,9 @@ function Label({
     <div>
       <label
         htmlFor={`booking-${field}`}
-        className="flex items-baseline justify-between gap-3 text-sm font-semibold"
+        className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm font-semibold"
       >
-        {label}
+        <span className="whitespace-nowrap">{label}</span>
         {hint && (
           <span className="text-xs font-normal text-muted-foreground">
             {hint}

@@ -14,7 +14,7 @@ export default async function AdminProfilePage() {
         title="Profile"
         description="Your name, photo and phone number."
       />
-      <div className="mt-8 grid items-start gap-6 xl:grid-cols-[1fr_20rem]">
+      <div className="mt-8 grid items-start gap-6 *:min-w-0 xl:grid-cols-[1fr_20rem]">
         <ProfileForm user={user} />
         <AccountCard
           user={user}

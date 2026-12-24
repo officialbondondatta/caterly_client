@@ -8,7 +8,7 @@ export function Newsletter() {
   function subscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     // UI only, as the brief asks. Nothing is stored.
-    toast.success("Subscribed. Thanks!")
+    toast.success("Subscribed to the monthly email.")
     event.currentTarget.reset()
   }
 
@@ -36,7 +36,7 @@ export function Newsletter() {
         </button>
       </div>
       <p className="mt-3 pl-2 text-xs text-linen/55">
-        One email a month with new packages and offers.
+        One email a month listing new packages.
       </p>
     </form>
   )

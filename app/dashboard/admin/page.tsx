@@ -115,7 +115,7 @@ export default async function AdminOverview() {
         </div>
       )}
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-3 *:min-w-0 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <StatTile
           icon={Wallet}
           label="Revenue"
@@ -154,7 +154,7 @@ export default async function AdminOverview() {
         />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-6 grid gap-6 *:min-w-0 xl:grid-cols-3">
         <div className="xl:col-span-2">
           <ChartCard
             title="Revenue by month"
@@ -191,7 +191,7 @@ export default async function AdminOverview() {
         </ChartCard>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid gap-6 *:min-w-0 lg:grid-cols-2">
         <ChartCard
           title="New bookings"
           description={`${plural(sum(bookings), "booking", "bookings")} placed in the last ${MONTHS} months`}
@@ -230,7 +230,7 @@ export default async function AdminOverview() {
         </ChartCard>
       </div>
 
-      <div className="mt-6 grid items-start gap-6 xl:grid-cols-3">
+      <div className="mt-6 grid items-start gap-6 *:min-w-0 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
           <Panel
             title="Caterers"
@@ -238,7 +238,7 @@ export default async function AdminOverview() {
           >
             {stats.byManager.length ? (
               <div className="-mx-5 overflow-x-auto sm:-mx-6">
-                <table className="w-full min-w-xl text-sm">
+                <table className="w-full text-sm sm:min-w-xl">
                   <thead>
                     <tr className="border-b border-border text-left text-xs text-muted-foreground">
                       <th className="px-5 pb-2 font-semibold sm:px-6">
@@ -247,10 +247,10 @@ export default async function AdminOverview() {
                       <th className="px-3 pb-2 text-right font-semibold">
                         Bookings
                       </th>
-                      <th className="px-3 pb-2 text-right font-semibold">
+                      <th className="hidden px-3 pb-2 text-right font-semibold sm:table-cell">
                         Pending
                       </th>
-                      <th className="px-3 pb-2 text-right font-semibold">
+                      <th className="hidden px-3 pb-2 text-right font-semibold sm:table-cell">
                         Rating
                       </th>
                       <th className="px-5 pb-2 text-right font-semibold sm:px-6">
@@ -277,10 +277,10 @@ export default async function AdminOverview() {
                         <td className="px-3 py-3 text-right tabular-nums">
                           {m.bookings}
                         </td>
-                        <td className="px-3 py-3 text-right tabular-nums">
+                        <td className="hidden px-3 py-3 text-right tabular-nums sm:table-cell">
                           {m.pending}
                         </td>
-                        <td className="px-3 py-3 text-right whitespace-nowrap tabular-nums">
+                        <td className="hidden px-3 py-3 text-right whitespace-nowrap tabular-nums sm:table-cell">
                           {m.reviews ? (
                             <>
                               {m.rating.toFixed(1)}
@@ -388,7 +388,7 @@ export default async function AdminOverview() {
                 Packages rank here once they get bookings.
               </p>
             )}
-            <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-border pt-4 text-xs">
+            <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-border pt-4 text-xs *:min-w-0">
               {[
                 ["Listed", packages.listed],
                 ["Featured", packages.featured],

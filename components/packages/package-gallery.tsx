@@ -12,11 +12,14 @@ export function PackageGallery({
   name: string
 }) {
   const [active, setActive] = useState(0)
-  if (!images.length) return <div className="aspect-[4/3] rounded-3xl bg-oat" />
+  if (!images.length)
+    return (
+      <div className="aspect-4/3 rounded-3xl bg-oat sm:aspect-video lg:aspect-4/3" />
+    )
 
   return (
     <div>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-oat">
+      <div className="relative aspect-4/3 overflow-hidden rounded-3xl bg-oat sm:aspect-video lg:aspect-4/3">
         <Image
           key={images[active]}
           src={images[active]}

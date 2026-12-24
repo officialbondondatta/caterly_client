@@ -125,7 +125,7 @@ export function BusinessForm({ business }: { business: Business }) {
         Customers see this on each of your package pages.
       </p>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-[12rem_1fr]">
+      <div className="mt-6 grid gap-5 *:min-w-0 sm:grid-cols-[12rem_1fr]">
         <div>
           <p className="text-sm font-semibold">
             Photo{" "}
@@ -147,7 +147,7 @@ export function BusinessForm({ business }: { business: Business }) {
           </p>
         </div>
 
-        <div className="grid content-start gap-5">
+        <div className="grid content-start gap-5 *:min-w-0">
           <Field
             label="Business name"
             id="biz-businessName"
@@ -179,7 +179,7 @@ export function BusinessForm({ business }: { business: Business }) {
           </Field>
         </div>
 
-        <div className="grid gap-5 sm:col-span-2 sm:grid-cols-[2fr_3fr]">
+        <div className="grid gap-5 *:min-w-0 sm:col-span-2 sm:grid-cols-[2fr_3fr]">
           <Field
             label="Business phone"
             id="biz-businessPhone"
@@ -254,7 +254,7 @@ function Field({
     <div>
       <label
         htmlFor={id}
-        className="flex items-baseline justify-between gap-3 text-sm font-semibold"
+        className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm font-semibold"
       >
         {label}
         {hint && (

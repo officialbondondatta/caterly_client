@@ -174,7 +174,7 @@ async function UserList({ query, myId }: { query: Query; myId: string }) {
         {data.users.map((u) => (
           <li
             key={u._id}
-            className="grid gap-4 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center"
+            className="grid gap-4 p-5 *:min-w-0 sm:p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center"
           >
             <div className="flex min-w-0 items-center gap-4">
               <Avatar name={u.name} image={u.image} />

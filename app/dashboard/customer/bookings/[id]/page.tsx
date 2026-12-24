@@ -142,11 +142,11 @@ export default async function CustomerBookingPage({
         )}
       </section>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_22rem]">
+      <div className="mt-6 grid gap-6 *:min-w-0 xl:grid-cols-[1fr_22rem]">
         <div className="space-y-6">
           <section className="rounded-3xl border border-border bg-card p-5 sm:p-7">
             <h2 className="font-heading text-xl font-semibold">Event</h2>
-            <dl className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+            <dl className="mt-5 grid gap-x-6 gap-y-4 *:min-w-0 sm:grid-cols-2">
               <Detail
                 icon={CalendarDays}
                 label="Date"

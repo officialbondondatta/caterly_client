@@ -99,11 +99,11 @@ export default async function AdminManagersPage({
           )}
         </EmptyList>
       ) : (
-        <ul className="mt-6 grid gap-4 2xl:grid-cols-2">
+        <ul className="mt-6 grid gap-4 *:min-w-0 2xl:grid-cols-2">
           {shown.map((m) => (
             <li
               key={m._id}
-              className="flex min-w-0 flex-col rounded-3xl border border-border bg-card p-5 sm:p-6"
+              className="@container flex min-w-0 flex-col rounded-3xl border border-border bg-card p-5 sm:p-6"
             >
               <div className="flex items-start gap-4">
                 {m.businessImage ? (
@@ -140,7 +140,7 @@ export default async function AdminManagersPage({
                 </div>
               </div>
 
-              <dl className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-muted/60 p-4 sm:grid-cols-4">
+              <dl className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-muted/60 p-4 *:min-w-0 @xl:grid-cols-4">
                 <Figure label="Packages" value={count(m.packageCount)} />
                 <Figure label="Bookings" value={count(m.bookingCount)} />
                 <Figure label="Completed" value={count(m.completedEvents)} />

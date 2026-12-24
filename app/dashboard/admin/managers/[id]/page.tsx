@@ -71,7 +71,7 @@ export default async function AdminManagerPage({
                 {m.businessDescription}
               </p>
             )}
-            <dl className="mt-4 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+            <dl className="mt-4 grid gap-x-8 gap-y-2 text-sm *:min-w-0 sm:grid-cols-2">
               <Detail label="Owner" value={`${m.name} · ${m.email}`} />
               <Detail
                 label="Phone"
@@ -96,7 +96,7 @@ export default async function AdminManagerPage({
         </div>
       </section>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-6 grid gap-3 *:min-w-0 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <StatTile
           icon={Package}
           label="Packages"
@@ -116,7 +116,7 @@ export default async function AdminManagerPage({
         <StatTile icon={Wallet} label="Earned" value={bdt(m.revenue)} />
       </div>
 
-      <div className="mt-6 grid items-start gap-6 2xl:grid-cols-2">
+      <div className="mt-6 grid items-start gap-6 *:min-w-0 2xl:grid-cols-2">
         <Panel title="Packages">
           {packages.length ? (
             <ul className="divide-y divide-border">

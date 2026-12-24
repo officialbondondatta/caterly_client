@@ -10,7 +10,7 @@ export default async function DashboardLayout({
 
   return (
     <div className="min-h-[calc(100svh-4.5rem)] bg-linear-to-b from-oat/40 to-background">
-      <div className="mx-auto flex w-full max-w-7xl gap-8 px-5 pt-6 pb-16 sm:px-8 lg:pt-10">
+      <div className="mx-auto flex w-full max-w-7xl gap-8 px-5 pt-6 pb-28 sm:px-8 lg:pt-10">
         <aside className="hidden w-64 shrink-0 lg:block">
           <div className="sticky top-24">
             <DashboardSidebar

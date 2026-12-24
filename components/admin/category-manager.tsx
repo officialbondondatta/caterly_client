@@ -73,8 +73,8 @@ export function CategoryManager({ categories }: { categories: Category[] }) {
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
-      <ul className="grid gap-4 sm:grid-cols-2">
+    <div className="grid items-start gap-6 *:min-w-0 xl:grid-cols-[minmax(0,1fr)_24rem]">
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-4 *:min-w-0">
         {categories.map((c) => (
           <li
             key={c._id}
@@ -247,7 +247,7 @@ function CategoryForm({
       id="category-form"
       onSubmit={submit}
       noValidate
-      className="order-first scroll-mt-24 rounded-3xl border border-border bg-card p-5 sm:p-6 lg:sticky lg:top-24 lg:order-0"
+      className="order-first scroll-mt-24 rounded-3xl border border-border bg-card p-5 sm:p-6 xl:sticky xl:top-24 xl:order-0"
     >
       <h2 className="font-heading text-xl font-semibold">
         {category ? `Edit ${category.name}` : "New category"}
@@ -268,7 +268,7 @@ function CategoryForm({
           onBusyChange={setUploading}
           folder="categories"
           label="Cover photo"
-          aspect="aspect-2/1"
+          aspect="aspect-2/1 sm:aspect-3/1 xl:aspect-2/1"
           error={errors.image}
         />
         <div>
@@ -308,7 +308,7 @@ function CategoryForm({
         </div>
         <fieldset>
           <legend className="text-sm font-semibold">Icon</legend>
-          <div className="mt-2 grid grid-cols-4 gap-2">
+          <div className="mt-2 grid grid-cols-4 gap-2 *:min-w-0">
             {ICONS.map((icon) => (
               <label
                 key={icon}

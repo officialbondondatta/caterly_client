@@ -130,7 +130,7 @@ export default async function CustomerOverview() {
         </div>
       )}
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-3 *:min-w-0 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <StatTile
           icon={CalendarCheck}
           label="Active bookings"
@@ -156,7 +156,7 @@ export default async function CustomerOverview() {
         />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-6 grid gap-6 *:min-w-0 xl:grid-cols-3">
         <div className="xl:col-span-2">
           <ChartCard
             title="Spending by month"
@@ -188,7 +188,7 @@ export default async function CustomerOverview() {
         </ChartCard>
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-6 grid gap-6 *:min-w-0 xl:grid-cols-3">
         <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 xl:col-span-2">
           <div className="flex items-center justify-between gap-3">
             <h2 className="font-heading text-xl font-semibold">Coming up</h2>

@@ -44,7 +44,7 @@ export default async function CustomerPaymentsPage({
       />
 
       {stats && (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid gap-4 *:min-w-0 sm:grid-cols-2 xl:grid-cols-3">
           <StatTile
             icon={CreditCard}
             label="Total paid"

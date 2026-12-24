@@ -243,11 +243,11 @@ export function PackageForm({
     <form
       noValidate
       onSubmit={submit}
-      className="grid gap-6 xl:grid-cols-[1fr_20rem]"
+      className="grid gap-6 *:min-w-0 xl:grid-cols-[1fr_20rem]"
     >
       <div className="space-y-6">
         <Section title="The basics">
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-5 *:min-w-0 sm:grid-cols-2">
             <Field
               label="Package name"
               error={errors.name}
@@ -323,7 +323,7 @@ export function PackageForm({
           title="Photos"
           description="A cover photo and up to 4 more. JPG, PNG, WebP or AVIF, up to 5 MB each."
         >
-          <div className="grid gap-4 sm:grid-cols-[2fr_3fr]">
+          <div className="grid gap-4 *:min-w-0 sm:grid-cols-[2fr_3fr]">
             <div
               data-error={!!errors.image || undefined}
               tabIndex={errors.image ? -1 : undefined}
@@ -345,7 +345,7 @@ export function PackageForm({
                   ({values.gallery.length} of {MAX_GALLERY})
                 </span>
               </p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3 *:min-w-0">
                 {values.gallery.map((url, i) => (
                   <ImageUpload
                     key={url}
@@ -523,7 +523,7 @@ export function PackageForm({
 
       <aside className="space-y-6 xl:sticky xl:top-24 xl:self-start">
         <Section title="Pricing">
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-1">
+          <div className="grid gap-5 *:min-w-0 sm:grid-cols-2 xl:grid-cols-1">
             <Field
               label="Price per guest (BDT)"
               error={errors.pricePerPerson}
@@ -638,7 +638,7 @@ function Field({
     <div className={className}>
       <label
         htmlFor={id}
-        className="flex items-baseline justify-between gap-3 text-sm font-semibold"
+        className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm font-semibold"
       >
         {label}
         {hint && (

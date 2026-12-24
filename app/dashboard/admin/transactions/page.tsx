@@ -57,7 +57,7 @@ export default async function AdminTransactionsPage({
     <>
       {header}
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-3 *:min-w-0 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <StatTile
           icon={Wallet}
           label="Total revenue"

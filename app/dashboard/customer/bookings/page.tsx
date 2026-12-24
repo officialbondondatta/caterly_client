@@ -127,13 +127,13 @@ async function BookingsList({ tab, page }: { tab: BookingTab; page: number }) {
               key={b._id}
               className="rounded-3xl border border-border bg-card p-4 sm:p-5"
             >
-              <div className="flex gap-4">
+              <div className="flex gap-3 min-[360px]:gap-4">
                 <Image
                   src={b.packageSnapshot.image}
                   alt=""
                   width={96}
                   height={96}
-                  className="size-20 shrink-0 rounded-2xl object-cover sm:size-24"
+                  className="size-14 shrink-0 rounded-2xl object-cover min-[360px]:size-20 sm:size-24"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-start justify-between gap-2">

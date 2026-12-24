@@ -41,32 +41,30 @@ export function ManagerBookingCard({
 }) {
   return (
     <article className="rounded-3xl border border-border bg-card p-5 sm:p-6">
-      <div className="flex items-start gap-4">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
         <Image
           src={b.packageSnapshot.image}
           alt=""
           width={64}
           height={64}
-          className="hidden size-16 shrink-0 rounded-2xl object-cover sm:block"
+          className="hidden size-16 shrink-0 rounded-2xl object-cover sm:row-span-2 sm:block"
         />
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h2 className="font-heading text-xl font-semibold">
-              {b.customerName}
-            </h2>
-            <StatusBadge status={b.status} paymentStatus={b.paymentStatus} />
-          </div>
-          <p className="mt-0.5 text-sm text-muted-foreground">
-            {b.packageSnapshot.name} · {b.eventType} · {bookingRef(b._id)}
-            {meta && <> · {meta}</>}
-          </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h2 className="font-heading text-xl font-semibold">
+            {b.customerName}
+          </h2>
+          <StatusBadge status={b.status} paymentStatus={b.paymentStatus} />
         </div>
-        <p className="shrink-0 text-right font-heading text-xl font-semibold text-terracotta tabular-nums">
+        <p className="text-right font-heading text-xl font-semibold text-terracotta tabular-nums">
           {bdt(b.totalAmount)}
+        </p>
+        <p className="col-span-2 mt-1 text-sm text-muted-foreground sm:col-span-1 sm:col-start-2">
+          {b.packageSnapshot.name} · {b.eventType} · {bookingRef(b._id)}
+          {meta && <> · {meta}</>}
         </p>
       </div>
 
-      <dl className="mt-5 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+      <dl className="mt-5 grid gap-x-6 gap-y-3 text-sm *:min-w-0 sm:grid-cols-2">
         <Detail icon={CalendarDays} label="When">
           {eventDay(b.eventDate)} at {clock(b.eventTime)}
         </Detail>

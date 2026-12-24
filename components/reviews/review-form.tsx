@@ -115,7 +115,7 @@ export function ReviewForm({ bookingId }: { bookingId: string }) {
       <div>
         <label
           htmlFor="review-comment"
-          className="flex items-baseline justify-between gap-3 text-sm font-semibold"
+          className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm font-semibold"
         >
           Your review
           <span
