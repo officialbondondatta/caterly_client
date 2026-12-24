@@ -1,17 +1,10 @@
-import Image from "next/image"
 import Link from "next/link"
-import { Quote, Star } from "lucide-react"
+import { Quote } from "lucide-react"
 import { serverApi } from "@/app/lib/api-server"
 import type { Testimonial } from "@/app/lib/types"
+import { Avatar, Stars } from "@/components/reviews/review-parts"
 import { Reveal } from "@/components/motion/reveal"
 import { SectionHeading } from "./section-heading"
-
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("")
 
 export async function Testimonials() {
   const data = await serverApi<{ testimonials: Testimonial[] }>(
@@ -50,23 +43,7 @@ export async function Testimonials() {
               <Reveal delay={(i % 3) * 0.08}>
                 <figure className="rounded-3xl border border-border/70 bg-card p-7 shadow-sm shadow-espresso/5">
                   <div className="flex items-center justify-between">
-                    <p
-                      className="flex gap-0.5"
-                      aria-label={`${r.rating} out of 5 stars`}
-                    >
-                      {Array.from({ length: 5 }, (_, star) => (
-                        <Star
-                          key={star}
-                          aria-hidden
-                          size={16}
-                          className={
-                            star < r.rating
-                              ? "fill-honey text-honey"
-                              : "text-border"
-                          }
-                        />
-                      ))}
-                    </p>
+                    <Stars rating={r.rating} />
                     <Quote
                       aria-hidden
                       size={26}
@@ -77,22 +54,7 @@ export async function Testimonials() {
                     {r.comment}
                   </blockquote>
                   <figcaption className="mt-6 flex items-center gap-3 border-t border-border/70 pt-5">
-                    {r.customerImage ? (
-                      <Image
-                        src={r.customerImage}
-                        alt=""
-                        width={44}
-                        height={44}
-                        className="size-11 rounded-full object-cover"
-                      />
-                    ) : (
-                      <span
-                        aria-hidden
-                        className="grid size-11 shrink-0 place-items-center rounded-full bg-terracotta/12 font-heading font-semibold text-terracotta"
-                      >
-                        {initials(r.customerName)}
-                      </span>
-                    )}
+                    <Avatar name={r.customerName} image={r.customerImage} />
                     <div className="min-w-0 text-sm">
                       <p className="font-semibold">{r.customerName}</p>
                       <p className="truncate text-muted-foreground">

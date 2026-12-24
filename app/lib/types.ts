@@ -43,3 +43,58 @@ export type Testimonial = {
   comment: string
   createdAt: string
 }
+
+export const MENU_CATEGORIES = [
+  "Appetizer",
+  "Main Course",
+  "Side Dish",
+  "Dessert",
+  "Beverage",
+] as const
+export type MenuCategory = (typeof MENU_CATEGORIES)[number]
+
+export type MenuItem = {
+  _id: string
+  name: string
+  description?: string
+  category: MenuCategory
+  image?: string | null
+}
+
+export type Caterer = {
+  _id: string
+  name: string
+  image?: string | null
+  businessName?: string
+  businessDescription?: string
+  businessPhone?: string
+  businessAddress?: string
+  businessImage?: string | null
+  createdAt: string
+}
+
+export type PackageDetail = Omit<
+  PackageCard,
+  "businessName" | "menuItemCount"
+> & {
+  managerId: string
+  additionalInfo?: string
+  gallery: string[]
+  isAvailable: boolean
+  menuItems: MenuItem[]
+  manager?: Caterer
+  createdAt: string
+}
+
+export type PackageReview = Omit<Testimonial, "packageId"> & {
+  packageId: string
+}
+
+export type PackageReviews = {
+  reviews: PackageReview[]
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+  breakdown: Record<"1" | "2" | "3" | "4" | "5", number>
+}
