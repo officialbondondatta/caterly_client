@@ -194,3 +194,54 @@ export type BookingList = {
   limit: number
   totalPages: number
 }
+
+export type StatusChange = {
+  status: BookingStatus
+  at: string
+  by?: string
+  note?: string
+}
+
+export type Payment = {
+  _id: string
+  transactionId: string
+  amount: number
+  currency: string
+  method?: string
+  status: "Pending" | "Paid" | "Failed" | "Refunded"
+  paidAt?: string | null
+  createdAt: string
+}
+
+export type BookingDetail = BookingSummary & {
+  customerEmail?: string
+  contactPhone: string
+  specialRequests?: string
+  packageSnapshot: BookingSummary["packageSnapshot"] & {
+    pricePerPerson: number
+    minGuests: number
+    menuItems: MenuItem[]
+  }
+  statusHistory: StatusChange[]
+  cancelReason?: string
+  rejectionReason?: string
+  paidAt?: string | null
+  paidAmount?: number
+  transactionId?: string
+  manager?: Pick<
+    Caterer,
+    | "_id"
+    | "name"
+    | "businessName"
+    | "businessPhone"
+    | "businessAddress"
+    | "businessImage"
+  >
+  payments: Payment[]
+  review?: {
+    _id: string
+    rating: number
+    comment: string
+    createdAt: string
+  } | null
+}
