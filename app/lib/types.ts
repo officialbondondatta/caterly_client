@@ -31,6 +31,27 @@ export type PackageList = {
   totalPages: number
 }
 
+export type ManagerPackage = Omit<PackageCard, "businessName"> & {
+  isAvailable: boolean
+  isVisible: boolean
+  isArchived: boolean
+  updatedAt?: string
+}
+
+// The editable fields, as the manager package endpoint returns them.
+export type ManagerPackageDetail = {
+  _id: string
+  name: string
+  description: string
+  additionalInfo?: string
+  categoryId: string
+  image: string
+  gallery: string[]
+  pricePerPerson: number
+  minGuests: number
+  menuItems: MenuItem[]
+}
+
 export type Testimonial = {
   _id: string
   packageId: string
