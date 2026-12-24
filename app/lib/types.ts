@@ -370,3 +370,23 @@ export type TransactionList = {
   limit: number
   totalPages: number
 }
+
+export type PaymentSummary = {
+  totalRevenue: number
+  successfulTransactions: number
+  transactionCounts: Record<TransactionStatus, number>
+  awaitingPayment: {
+    count: number
+    amount: number
+    bookings: {
+      _id: string
+      customerName: string
+      customerEmail: string
+      packageSnapshot: { name: string; businessName?: string }
+      eventDate: string
+      guestCount: number
+      totalAmount: number
+      completedAt?: string
+    }[]
+  }
+}

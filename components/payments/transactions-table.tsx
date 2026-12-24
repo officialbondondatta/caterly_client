@@ -36,37 +36,37 @@ export function TransactionsTable({
 }) {
   return (
     <>
-      <div className="hidden overflow-hidden rounded-3xl border border-border bg-card md:block">
+      <div className="hidden overflow-hidden rounded-3xl border border-border bg-card xl:block">
         <table className="w-full text-left text-sm">
           <thead className="bg-oat/40 text-muted-foreground">
             <tr>
-              <th className="px-5 py-3 font-semibold">Transaction</th>
-              <th className="px-5 py-3 font-semibold">Package</th>
+              <th className="px-4 py-3 font-semibold">Transaction</th>
+              <th className="px-4 py-3 font-semibold">Package</th>
               {who === "caterer" || who === "both" ? (
-                <th className="px-5 py-3 font-semibold">Caterer</th>
+                <th className="px-4 py-3 font-semibold">Caterer</th>
               ) : null}
               {who === "customer" || who === "both" ? (
-                <th className="px-5 py-3 font-semibold">Customer</th>
+                <th className="px-4 py-3 font-semibold">Customer</th>
               ) : null}
-              <th className="px-5 py-3 font-semibold">Date</th>
-              <th className="px-5 py-3 text-right font-semibold">Amount</th>
-              <th className="px-5 py-3 font-semibold">Status</th>
+              <th className="px-4 py-3 font-semibold">Date</th>
+              <th className="px-4 py-3 text-right font-semibold">Amount</th>
+              <th className="px-4 py-3 font-semibold">Status</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
             {payments.map((p) => (
               <tr key={p._id} className="align-top">
-                <td className="px-5 py-4">
-                  <p className="font-mono text-xs font-semibold">
+                <td className="px-4 py-4">
+                  <p className="font-mono text-xs font-semibold whitespace-nowrap">
                     {p.transactionId}
                   </p>
                   {p.method && (
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p className="mt-1 text-xs whitespace-nowrap text-muted-foreground">
                       {p.method}
                     </p>
                   )}
                 </td>
-                <td className="px-5 py-4">
+                <td className="px-4 py-4">
                   {bookingHref ? (
                     <Link
                       href={bookingHref(p.bookingId)}
@@ -84,12 +84,12 @@ export function TransactionsTable({
                   )}
                 </td>
                 {(who === "caterer" || who === "both") && (
-                  <td className="px-5 py-4">
+                  <td className="px-4 py-4">
                     {p.manager?.businessName ?? p.manager?.name ?? "-"}
                   </td>
                 )}
                 {(who === "customer" || who === "both") && (
-                  <td className="px-5 py-4">
+                  <td className="px-4 py-4">
                     <p>{p.customerName}</p>
                     {p.customerEmail && (
                       <p className="text-xs text-muted-foreground">
@@ -98,13 +98,13 @@ export function TransactionsTable({
                     )}
                   </td>
                 )}
-                <td className="px-5 py-4 whitespace-nowrap text-muted-foreground">
+                <td className="px-4 py-4 whitespace-nowrap text-muted-foreground">
                   {when(p.paidAt ?? p.createdAt)}
                 </td>
-                <td className="px-5 py-4 text-right font-semibold whitespace-nowrap tabular-nums">
+                <td className="px-4 py-4 text-right font-semibold whitespace-nowrap tabular-nums">
                   {bdt(p.amount)}
                 </td>
-                <td className="px-5 py-4">
+                <td className="px-4 py-4">
                   <TransactionBadge status={p.status} />
                 </td>
               </tr>
@@ -113,7 +113,7 @@ export function TransactionsTable({
         </table>
       </div>
 
-      <ul className="space-y-3 md:hidden">
+      <ul className="space-y-3 xl:hidden">
         {payments.map((p) => (
           <li
             key={p._id}
