@@ -98,3 +98,20 @@ export type PackageReviews = {
   totalPages: number
   breakdown: Record<"1" | "2" | "3" | "4" | "5", number>
 }
+
+export const EVENT_TYPES = [
+  "Wedding",
+  "Birthday",
+  "Corporate",
+  "Family Gathering",
+  "Outdoor Event",
+  "Other",
+] as const
+export type EventType = (typeof EVENT_TYPES)[number]
+
+export type Quote = {
+  pricePerPerson: number
+  guestCount: number
+  totalAmount: number
+  minGuests: number
+}

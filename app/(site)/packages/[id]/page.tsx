@@ -1,30 +1,18 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
 import Link from "next/link"
-import { notFound } from "next/navigation"
 import { ChevronRight, Info, Star } from "lucide-react"
-import { serverFetch } from "@/app/lib/api-server"
 import { count } from "@/app/lib/format"
+import { loadPackage } from "@/app/lib/packages"
 import { packagesHref } from "@/app/lib/package-query"
 import { isRole } from "@/app/lib/roles"
 import { getSession } from "@/app/lib/session"
-import type { PackageDetail } from "@/app/lib/types"
 import { BookingCard } from "@/components/packages/booking-card"
 import { CatererCard } from "@/components/packages/caterer-card"
 import { PackageGallery } from "@/components/packages/package-gallery"
 import { PackageMenu } from "@/components/packages/package-menu"
 import { PackageReviews } from "@/components/packages/package-reviews"
 import { SimilarPackages } from "@/components/packages/similar-packages"
-
-async function loadPackage(id: string) {
-  const result = await serverFetch<{ package: PackageDetail }>(
-    `/api/packages/${id}`
-  )
-  if (result.ok) return result.data.package
-  // 400 is an invalid id, 404 a missing or hidden package.
-  if (result.status === 400 || result.status === 404) notFound()
-  throw new Error(`Package request failed with status ${result.status}`)
-}
 
 export async function generateMetadata({
   params,
