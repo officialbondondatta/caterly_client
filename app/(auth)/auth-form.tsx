@@ -6,7 +6,10 @@ import { Eye, EyeOff, CookingPot } from "lucide-react"
 import { toast } from "sonner"
 import { authClient } from "@/app/lib/auth-client"
 import { Button } from "@/components/ui/button"
+import { PhotoPicker } from "@/components/ui/photo-picker"
+import { api } from "@/app/lib/api"
 import { passwordMin, passwordMax, profileError } from "@/app/lib/profile"
+import { uploadImage } from "@/app/lib/upload"
 
 const inputClass =
   "mt-2 block w-full rounded-xl border border-input bg-card px-4 py-3 font-normal text-foreground transition-colors placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25 focus-visible:outline-none"
@@ -27,18 +30,20 @@ export function AuthForm({
   )
   const [busy, setBusy] = useState("")
   const [visible, setVisible] = useState(false)
+  const [photo, setPhoto] = useState<File | null>(null)
   const destination = next ?? "/dashboard"
-  const otherPage = (register ? "/login" : "/register") + (next ? `?next=${encodeURIComponent(next)}` : "")
+  const otherPage =
+    (register ? "/login" : "/register") +
+    (next ? `?next=${encodeURIComponent(next)}` : "")
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     const field = (key: string) => String(data.get(key) ?? "").trim()
     const email = field("email"),
-      name = field("name"),
-      image = field("image")
+      name = field("name")
     const password = String(data.get("password") ?? "")
-    const issue = register && profileError(name, image)
+    const issue = register && profileError(name)
     if (issue) return setError(issue)
     if (!password.trim()) return setError("Enter your password.")
     setBusy("email")
@@ -49,7 +54,6 @@ export function AuthForm({
             name,
             email,
             password,
-            image: image || undefined,
           })
         : await authClient.signIn.email({ email, password, rememberMe: true })
       if (error) {
@@ -69,7 +73,8 @@ export function AuthForm({
               : error.message || "Check your details and try again."
           )
       } else {
-        toast.success(register ? "Account created." : "Logged in.")
+        if (register && photo) await savePhoto(photo)
+        else toast.success(register ? "Account created." : "Logged in.")
         window.location.assign(destination)
         return
       }
@@ -77,6 +82,19 @@ export function AuthForm({
       setError("Could not reach Caterly. Check your connection and try again.")
     }
     setBusy("")
+  }
+
+  // The upload needs a signed-in user, so the photo is added once the account exists.
+  async function savePhoto(file: File) {
+    try {
+      const image = await uploadImage(file, "avatars")
+      await api("/api/profile", { method: "PATCH", body: { image } })
+      toast.success("Account created.")
+    } catch {
+      toast.warning(
+        "Account created, but the photo did not upload. You can add it from your profile."
+      )
+    }
   }
 
   async function google() {
@@ -148,16 +166,11 @@ export function AuthForm({
                   className={inputClass}
                 />
               </label>
-              <label>
-                Profile photo URL (optional)
-                <input
-                  type="url"
-                  placeholder="https://"
-                  maxLength={2048}
-                  name="image"
-                  className={inputClass}
-                />
-              </label>
+              <PhotoPicker
+                label="Profile photo (optional)"
+                disabled={!!busy}
+                onChange={({ file }) => setPhoto(file)}
+              />
             </>
           )}
           <label>
@@ -200,7 +213,9 @@ export function AuthForm({
           </div>
           <Button type="submit" disabled={!!busy} className="mt-1 w-full">
             {busy === "email"
-              ? "Please wait…"
+              ? register && photo
+                ? "Creating account…"
+                : "Please wait…"
               : register
                 ? "Create account"
                 : "Log in"}

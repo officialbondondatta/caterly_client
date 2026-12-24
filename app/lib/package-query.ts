@@ -16,6 +16,8 @@ export type PackageQuery = {
   maxPrice?: number
   sort: PackageSort
   page: number
+  // Where the list lives: the public page or the customer dashboard.
+  base?: string
 }
 
 type RawParams = Record<string, string | string[] | undefined>
@@ -30,7 +32,7 @@ const price = (value: string | undefined) => {
 }
 
 // Bad values from a hand-edited URL fall back to defaults instead of erroring.
-export function parsePackageQuery(params: RawParams): PackageQuery {
+export function parsePackageQuery(params: RawParams, base?: string): PackageQuery {
   const sort = first(params.sort)
   const page = Number(first(params.page))
   let minPrice = price(first(params.minPrice))
@@ -48,10 +50,11 @@ export function parsePackageQuery(params: RawParams): PackageQuery {
       ? (sort as PackageSort)
       : "newest",
     page: Number.isInteger(page) && page > 1 ? page : 1,
+    base,
   }
 }
 
-// Builds /packages?... and leaves out defaults so links stay short.
+// Builds the list URL and leaves out defaults so links stay short.
 export function packagesHref(query: Partial<PackageQuery>) {
   const params = new URLSearchParams()
   if (query.search) params.set("search", query.search)
@@ -63,7 +66,8 @@ export function packagesHref(query: Partial<PackageQuery>) {
   if (query.sort && query.sort !== "newest") params.set("sort", query.sort)
   if (query.page && query.page > 1) params.set("page", String(query.page))
   const qs = params.toString()
-  return qs ? `/packages?${qs}` : "/packages"
+  const base = query.base ?? "/packages"
+  return qs ? `${base}?${qs}` : base
 }
 
 // Changing any filter goes back to page 1.

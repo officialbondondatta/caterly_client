@@ -14,6 +14,14 @@ const day = new Intl.DateTimeFormat("en-GB", {
 })
 export const eventDay = (iso: string) => day.format(new Date(iso))
 
+const month = new Intl.DateTimeFormat("en-GB", {
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Dhaka",
+})
+// "June 2026"
+export const monthYear = (date: Date | string) => month.format(new Date(date))
+
 // "19:30" -> "7:30 pm"
 export function clock(time: string) {
   const [h, m] = time.split(":").map(Number)

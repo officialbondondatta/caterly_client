@@ -247,7 +247,7 @@ export default async function CustomerOverview() {
               {stats.toReview.map((b) => (
                 <li key={b._id}>
                   <Link
-                    href={bookingHref(b._id)}
+                    href={`${bookingHref(b._id)}#review`}
                     className="flex items-center gap-3 rounded-2xl border border-border p-3 transition-colors hover:border-terracotta/40"
                   >
                     <Image

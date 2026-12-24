@@ -1,8 +1,12 @@
 export function PackageGridSkeleton({ cards = 6 }: { cards?: number }) {
   return (
-    <div role="status" aria-label="Loading packages" className="animate-pulse">
+    <div
+      role="status"
+      aria-label="Loading packages"
+      className="@container animate-pulse"
+    >
       <div className="h-5 w-48 rounded-full bg-muted" />
-      <ul className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="mt-6 grid gap-6 @xl:grid-cols-2 @4xl:grid-cols-3">
         {Array.from({ length: cards }, (_, i) => (
           <li
             key={i}

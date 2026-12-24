@@ -49,7 +49,7 @@ export async function PackageResults({ query }: { query: PackageQuery }) {
           : "No packages are listed yet."}
         {filtered && (
           <Link
-            href="/packages"
+            href={packagesHref({ base: query.base })}
             className={buttonVariants({
               variant: "outline",
               className: "mt-5",
@@ -80,7 +80,7 @@ export async function PackageResults({ query }: { query: PackageQuery }) {
   const to = from + data.packages.length - 1
 
   return (
-    <div>
+    <div className="@container">
       <p aria-live="polite" className="text-sm text-muted-foreground">
         Showing{" "}
         <span className="font-semibold text-foreground">
@@ -92,7 +92,7 @@ export async function PackageResults({ query }: { query: PackageQuery }) {
         </span>{" "}
         {data.total === 1 ? "package" : "packages"}
       </p>
-      <ul className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="mt-6 grid gap-6 @xl:grid-cols-2 @4xl:grid-cols-3">
         {data.packages.map((pkg) => (
           <li key={pkg._id}>
             <PackageCard pkg={pkg} />

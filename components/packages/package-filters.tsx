@@ -109,7 +109,7 @@ export function PackageFilters({
     <div>
       <Button
         variant="outline"
-        className="w-full lg:hidden"
+        className="w-full @4xl/browser:hidden"
         aria-expanded={open}
         aria-controls="package-filters"
         onClick={() => setOpen((v) => !v)}
@@ -126,7 +126,7 @@ export function PackageFilters({
       <div
         id="package-filters"
         className={cn(
-          "mt-4 space-y-6 rounded-3xl border border-border bg-card p-5 lg:mt-0 lg:block",
+          "mt-4 space-y-6 rounded-3xl border border-border bg-card p-5 @4xl/browser:mt-0 @4xl/browser:block",
           open ? "block" : "hidden"
         )}
       >

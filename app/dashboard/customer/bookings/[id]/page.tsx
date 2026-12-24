@@ -22,6 +22,7 @@ import { ProgressTracker } from "@/components/bookings/progress-tracker"
 import { StatusBadge, bookingLabel } from "@/components/bookings/status-badge"
 import { PaymentToast } from "@/components/payments/payment-toast"
 import { PackageMenu } from "@/components/packages/package-menu"
+import { ReviewForm } from "@/components/reviews/review-form"
 import { Stars } from "@/components/reviews/review-parts"
 
 export const metadata: Metadata = { title: "Booking details" }
@@ -237,6 +238,10 @@ export default async function CustomerBookingPage({
                   }
                 />
               </dl>
+            ) : label === "Paid" ? (
+              <p className="mt-5 rounded-2xl bg-olive/10 p-4 text-sm">
+                Paid in full.
+              </p>
             ) : label === "Awaiting payment" ? (
               <div className="mt-5 space-y-3">
                 <p className="text-sm text-muted-foreground">
@@ -273,19 +278,35 @@ export default async function CustomerBookingPage({
                 Your review
               </h2>
               <Stars rating={b.review.rating} className="mt-3" />
-              <p className="mt-2 text-sm leading-6">{b.review.comment}</p>
+              <p className="mt-2 text-sm leading-6 wrap-break-word">
+                {b.review.comment}
+              </p>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Posted {eventDay(b.review.createdAt)}. It shows on the{" "}
+                <Link
+                  href={`/packages/${b.packageId}`}
+                  className="font-semibold text-terracotta hover:underline"
+                >
+                  package page
+                </Link>
+                .
+              </p>
             </section>
           )}
           {!b.review && label === "Paid" && (
-            <section className="rounded-3xl border border-honey/40 bg-honey/10 p-5 sm:p-6">
+            <section
+              id="review"
+              className="scroll-mt-24 rounded-3xl border border-honey/40 bg-honey/10 p-5 sm:p-6"
+            >
               <h2 className="inline-flex items-center gap-2 font-heading text-xl font-semibold">
                 <Star aria-hidden size={18} className="text-honey" />
                 How was the food?
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                You can rate this event and leave a short review for other
-                customers.
+                Rate this event and leave a short review. It will show on the
+                package page for other customers.
               </p>
+              <ReviewForm bookingId={b._id} />
             </section>
           )}
 

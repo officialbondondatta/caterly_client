@@ -77,6 +77,7 @@ export const dashboardNav: Record<Role, DashboardLink[]> = {
       href: "/dashboard/admin/transactions",
       icon: ReceiptText,
     },
+    { label: "Profile", href: "/dashboard/admin/profile", icon: UserRound },
   ],
 }
 
