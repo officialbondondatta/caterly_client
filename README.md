@@ -4,6 +4,11 @@ Caterly is a catering booking platform for Dhaka. Customers compare fixed-price 
 
 This repository is the Next.js frontend. It also handles login with BetterAuth and starts Stripe checkout. The REST API lives in [caterly_server](https://github.com/officialbondondatta/caterly_server).
 
+## Live links
+
+- **Website:** https://caterly-bondon.vercel.app
+- **API:** https://caterly-server-beta.vercel.app
+
 ## Stack
 
 - Next.js 16 (App Router) with React 19 and TypeScript
@@ -41,7 +46,7 @@ This repository is the Next.js frontend. It also handles login with BetterAuth a
 - **Caterly Assistant:** a chat that recommends packages from the live list and explains booking and payment. A logged-in customer can also ask about their own bookings. It is powered by Gemini through the API.
 - **Notifications:** sent at each booking and payment step.
 - **Feedback:** confirmation dialogs before destructive actions, toasts, loading states, and forbidden and error pages.
-- **Responsive layout** from 360px up, with light and dark themes.
+- **Responsive layout** from 320px phones up, with light and dark themes.
 
 ## How login works
 
