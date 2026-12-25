@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
-import { Eye, EyeOff, Star, StarOff, Trash2 } from "lucide-react"
+import { Eye, EyeOff, Pencil, Star, StarOff, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { api, errorMessage } from "@/app/lib/api"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -79,6 +79,13 @@ export function PackageModeration({
           View
         </Link>
       )}
+      <Link
+        href={`/dashboard/admin/packages/${id}/edit`}
+        className={buttonVariants({ variant: "secondary", size: "sm" })}
+      >
+        <Pencil aria-hidden />
+        Edit
+      </Link>
       {isVisible &&
         (isFeatured ? (
           <Button

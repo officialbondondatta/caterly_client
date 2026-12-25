@@ -167,7 +167,11 @@ export default async function AdminTransactionsPage({
           </Notice>
         ) : (
           <>
-            <TransactionsTable payments={data.payments} who="both" />
+            <TransactionsTable
+              payments={data.payments}
+              who="both"
+              detailHref={(id) => `${BASE}/${id}`}
+            />
             <Pagination
               page={data.page}
               totalPages={data.totalPages}

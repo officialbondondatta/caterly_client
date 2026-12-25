@@ -28,9 +28,11 @@ export function Row({
   value: React.ReactNode
 }) {
   return (
-    <div className="flex justify-between gap-4">
+    <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5">
       <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right font-semibold">{value}</dd>
+      <dd className="ml-auto min-w-0 text-right font-semibold wrap-break-word">
+        {value}
+      </dd>
     </div>
   )
 }

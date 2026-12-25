@@ -138,12 +138,17 @@ function validate(v: Values): Errors {
   return e
 }
 
+// Admins reuse this form to correct a caterer's package, with their own save URL and return page.
 export function PackageForm({
   categories,
   pkg,
+  saveUrl,
+  doneHref = "/dashboard/manager/packages",
 }: {
   categories: Category[]
   pkg?: ManagerPackageDetail
+  saveUrl?: string
+  doneHref?: string
 }) {
   const router = useRouter()
   const [values, setValues] = useState(() => initialValues(pkg))
@@ -216,11 +221,14 @@ export function PackageForm({
     }
     try {
       const data = await api<{ message: string }>(
-        editing ? `/api/manager/packages/${pkg._id}` : "/api/manager/packages",
+        saveUrl ??
+          (editing
+            ? `/api/manager/packages/${pkg._id}`
+            : "/api/manager/packages"),
         { method: editing ? "PATCH" : "POST", body }
       )
       toast.success(data.message)
-      router.push("/dashboard/manager/packages")
+      router.push(doneHref)
       router.refresh()
     } catch (error) {
       if (
@@ -585,7 +593,7 @@ export function PackageForm({
                   : "Create package"}
           </Button>
           <Link
-            href="/dashboard/manager/packages"
+            href={doneHref}
             className={buttonVariants({
               variant: "ghost",
               className: "w-full",

@@ -442,6 +442,26 @@ export type Transaction = {
   manager?: { _id: string; name: string; businessName?: string }
 }
 
+export type TransactionDetail = Transaction & {
+  managerId: string
+  refundedAt?: string | null
+  stripePaymentIntentId?: string
+  updatedAt: string
+  manager?: Transaction["manager"] & { email?: string }
+  booking?: {
+    _id: string
+    packageSnapshot: { name: string; image: string }
+    eventType: EventType
+    eventDate: string
+    location: string
+    guestCount: number
+    pricePerPerson: number
+    totalAmount: number
+    status: BookingStatus
+    paymentStatus: PaymentStatus
+  }
+}
+
 export type TransactionList = {
   payments: Transaction[]
   total: number

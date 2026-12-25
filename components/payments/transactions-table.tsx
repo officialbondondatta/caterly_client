@@ -29,10 +29,12 @@ export function TransactionsTable({
   payments,
   who,
   bookingHref,
+  detailHref,
 }: {
   payments: Transaction[]
   who: "caterer" | "customer" | "both"
   bookingHref?: (bookingId: string) => string
+  detailHref?: (paymentId: string) => string
 }) {
   return (
     <>
@@ -57,9 +59,18 @@ export function TransactionsTable({
             {payments.map((p) => (
               <tr key={p._id} className="align-top">
                 <td className="px-4 py-4">
-                  <p className="font-mono text-xs font-semibold whitespace-nowrap">
-                    {p.transactionId}
-                  </p>
+                  {detailHref ? (
+                    <Link
+                      href={detailHref(p._id)}
+                      className="font-mono text-xs font-semibold whitespace-nowrap text-terracotta underline-offset-4 hover:underline"
+                    >
+                      {p.transactionId}
+                    </Link>
+                  ) : (
+                    <p className="font-mono text-xs font-semibold whitespace-nowrap">
+                      {p.transactionId}
+                    </p>
+                  )}
                   {p.method && (
                     <p className="mt-1 text-xs whitespace-nowrap text-muted-foreground">
                       {p.method}
@@ -142,17 +153,20 @@ export function TransactionsTable({
                   <p>{p.customerName}</p>
                 )}
                 <p>{when(p.paidAt ?? p.createdAt)}</p>
+                {p.method && <p>{p.method}</p>}
               </div>
               <p className="font-heading text-lg font-semibold">
                 {bdt(p.amount)}
               </p>
             </div>
-            {bookingHref && (
+            {(detailHref || bookingHref) && (
               <Link
-                href={bookingHref(p.bookingId)}
+                href={
+                  detailHref ? detailHref(p._id) : bookingHref!(p.bookingId)
+                }
                 className="mt-3 inline-block text-sm font-semibold text-terracotta hover:underline"
               >
-                View booking
+                {detailHref ? "View details" : "View booking"}
               </Link>
             )}
           </li>
