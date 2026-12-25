@@ -10,10 +10,12 @@ export function StatusTabs({
   base,
   active,
   counts,
+  hrefFor = (slug) => bookingsHref(base, slug),
 }: {
   base: string
   active: BookingTab
   counts?: Partial<Record<string, number>>
+  hrefFor?: (slug: string) => string
 }) {
   return (
     <nav
@@ -27,7 +29,7 @@ export function StatusTabs({
           return (
             <li key={tab.slug}>
               <Link
-                href={bookingsHref(base, tab.slug)}
+                href={hrefFor(tab.slug)}
                 scroll={false}
                 aria-current={current ? "page" : undefined}
                 className={cn(

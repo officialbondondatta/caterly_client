@@ -17,6 +17,7 @@ import { bdt, bookingRef, clock, count, eventDay, when } from "@/app/lib/format"
 import { requireRole } from "@/app/lib/session"
 import type { BookingDetail } from "@/app/lib/types"
 import { CancelBookingButton } from "@/components/bookings/cancel-booking-button"
+import { Detail, Row } from "@/components/bookings/detail-parts"
 import { PayButton } from "@/components/bookings/pay-button"
 import { ProgressTracker } from "@/components/bookings/progress-tracker"
 import { StatusBadge, bookingLabel } from "@/components/bookings/status-badge"
@@ -130,7 +131,11 @@ export default async function CustomerBookingPage({
         )}
         {b.status === "Cancelled" && (
           <p className="mt-6 rounded-2xl bg-muted p-4 text-sm">
-            <span className="font-semibold">You cancelled this booking.</span>{" "}
+            <span className="font-semibold">
+              {b.cancelledBy === "Admin"
+                ? "Caterly cancelled this booking."
+                : "You cancelled this booking."}
+            </span>{" "}
             {b.cancelReason ? `Reason: "${b.cancelReason}"` : ""}
           </p>
         )}
@@ -196,7 +201,9 @@ export default async function CustomerBookingPage({
                     className="absolute top-1.5 left-[-1.6rem] size-2.5 rounded-full bg-terracotta"
                   />
                   <p className="font-semibold">
-                    {historyLabel[h.status] ?? h.status}
+                    {h.status === "Cancelled" && b.cancelledBy === "Admin"
+                      ? "Cancelled by Caterly"
+                      : (historyLabel[h.status] ?? h.status)}
                   </p>
                   <p className="text-sm text-muted-foreground">{when(h.at)}</p>
                   {h.note && (
@@ -347,34 +354,5 @@ export default async function CustomerBookingPage({
         </aside>
       </div>
     </>
-  )
-}
-
-function Detail({
-  icon: Icon,
-  label,
-  value,
-}: {
-  icon: typeof Phone
-  label: string
-  value: string
-}) {
-  return (
-    <div className="flex gap-3">
-      <Icon aria-hidden size={18} className="mt-0.5 shrink-0 text-terracotta" />
-      <div className="min-w-0">
-        <dt className="text-sm text-muted-foreground">{label}</dt>
-        <dd className="font-semibold wrap-break-word">{value}</dd>
-      </div>
-    </div>
-  )
-}
-
-function Row({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="flex justify-between gap-4">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right font-semibold">{value}</dd>
-    </div>
   )
 }

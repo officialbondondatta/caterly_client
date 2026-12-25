@@ -390,8 +390,11 @@ export type BookingDetail = BookingSummary & {
     minGuests: number
     menuItems: MenuItem[]
   }
+  customerId: string
+  managerId: string
   statusHistory: StatusChange[]
   cancelReason?: string
+  cancelledBy?: "Admin"
   rejectionReason?: string
   paidAt?: string | null
   paidAmount?: number
@@ -547,7 +550,14 @@ export type AdminBooking = {
   paymentStatus: PaymentStatus
   rejectionReason?: string
   cancelReason?: string
+  cancelledBy?: "Admin"
   createdAt: string
+}
+
+export type BookingCaterer = {
+  _id: string
+  businessName?: string
+  bookings: number
 }
 
 export type AdminBookingList = {

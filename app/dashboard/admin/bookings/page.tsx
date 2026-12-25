@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
-import Form from "next/form"
 import Image from "next/image"
 import Link from "next/link"
-import { CalendarDays, MapPin, Search, Users } from "lucide-react"
+import { ArrowRight, CalendarDays, MapPin, Users } from "lucide-react"
 import { serverApi } from "@/app/lib/api-server"
 import {
   BOOKING_TABS,
@@ -12,7 +11,11 @@ import {
 } from "@/app/lib/booking-filters"
 import { bdt, bookingRef, clock, count, eventDay, when } from "@/app/lib/format"
 import { requireRole } from "@/app/lib/session"
-import type { AdminBookingList } from "@/app/lib/types"
+import type { AdminBookingList, BookingCaterer } from "@/app/lib/types"
+import {
+  BookingFilters,
+  PAYMENT_FILTERS,
+} from "@/components/admin/booking-filters"
 import {
   EmptyList,
   firstParam,
@@ -40,6 +43,10 @@ const DEFAULTS = { sort: "newest" }
 type Query = {
   tab: BookingTab
   search: string
+  manager: string
+  payment: string
+  from: string
+  to: string
   sort: (typeof SORTS)[number]
   page: number
 }
@@ -47,9 +54,24 @@ type Query = {
 const href = (q: Query) =>
   listHref(
     BASE,
-    { status: q.tab.slug, search: q.search, sort: q.sort, page: q.page },
+    {
+      status: q.tab.slug,
+      search: q.search,
+      manager: q.manager,
+      payment: q.payment,
+      from: q.from,
+      to: q.to,
+      sort: q.sort,
+      page: q.page,
+    },
     DEFAULTS
   )
+
+const NO_FILTERS = { search: "", manager: "", payment: "", from: "", to: "" }
+
+const matching = (value: string | undefined, pattern: RegExp) =>
+  value && pattern.test(value) ? value : ""
+const DAY = /^\d{4}-\d{2}-\d{2}$/
 
 export default async function AdminBookingsPage({
   searchParams,
@@ -59,13 +81,27 @@ export default async function AdminBookingsPage({
   const query: Query = {
     tab: bookingTab(params.status),
     search: firstParam(params.search)?.trim().slice(0, 80) ?? "",
+    manager: matching(firstParam(params.manager), /^[a-f0-9]{24}$/),
+    payment: PAYMENT_FILTERS.some((p) => p.value === firstParam(params.payment))
+      ? firstParam(params.payment)!
+      : "",
+    from: matching(firstParam(params.from), DAY),
+    to: matching(firstParam(params.to), DAY),
     sort: pickParam(params.sort, SORTS),
     page: Math.max(1, Math.floor(Number(firstParam(params.page))) || 1),
   }
 
-  const data = await serverApi<{ counts: Record<string, number> }>(
-    "/api/admin/bookings/counts",
-    { auth: true }
+  const [data, caterers] = await Promise.all([
+    serverApi<{ counts: Record<string, number> }>(
+      "/api/admin/bookings/counts",
+      { auth: true }
+    ),
+    serverApi<{ managers: BookingCaterer[] }>("/api/admin/bookings/managers", {
+      auth: true,
+    }),
+  ])
+  const filtered = Object.keys(NO_FILTERS).some(
+    (k) => query[k as keyof typeof NO_FILTERS]
   )
   const counts =
     data &&
@@ -83,32 +119,25 @@ export default async function AdminBookingsPage({
         <StatusTabs
           base={BASE}
           active={query.tab}
-          counts={counts ?? undefined}
+          counts={filtered ? undefined : (counts ?? undefined)}
+          hrefFor={(slug) => href({ ...query, tab: bookingTab(slug), page: 1 })}
         />
       </div>
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Form action={BASE} scroll={false} className="relative sm:w-80">
-          {query.tab.slug && (
-            <input type="hidden" name="status" value={query.tab.slug} />
-          )}
-          {query.sort !== "newest" && (
-            <input type="hidden" name="sort" value={query.sort} />
-          )}
-          <Search
-            aria-hidden
-            size={18}
-            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted-foreground"
-          />
-          <input
-            type="search"
-            name="search"
-            defaultValue={query.search}
-            maxLength={80}
-            aria-label="Search bookings"
-            placeholder="Customer, package, caterer or address"
-            className="h-11 w-full rounded-full border border-input bg-card pr-4 pl-11 text-sm placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25 focus-visible:outline-none"
-          />
-        </Form>
+      <div className="mt-4">
+        <BookingFilters
+          action={BASE}
+          values={query}
+          keep={{
+            status: query.tab.slug,
+            sort: query.sort === DEFAULTS.sort ? "" : query.sort,
+          }}
+          caterers={caterers?.managers ?? []}
+          clearHref={
+            filtered ? href({ ...query, ...NO_FILTERS, page: 1 }) : undefined
+          }
+        />
+      </div>
+      <div className="mt-4">
         <div
           className="flex flex-wrap items-center gap-1 text-sm"
           role="group"
@@ -134,18 +163,36 @@ export default async function AdminBookingsPage({
         </div>
       </div>
       <Suspense key={href(query)} fallback={<ListSkeleton />}>
-        <BookingList query={query} />
+        <BookingList query={query} filtered={filtered} />
       </Suspense>
     </>
   )
 }
 
-async function BookingList({ query }: { query: Query }) {
+async function BookingList({
+  query,
+  filtered,
+}: {
+  query: Query
+  filtered: boolean
+}) {
+  if (query.from && query.to && query.from > query.to) {
+    return (
+      <EmptyList>
+        The &ldquo;Event from&rdquo; date is after the &ldquo;Event to&rdquo;
+        date. Pick dates in order.
+      </EmptyList>
+    )
+  }
   const data = await serverApi<AdminBookingList>("/api/admin/bookings", {
     auth: true,
     query: {
       status: query.tab.status,
       search: query.search || undefined,
+      manager: query.manager || undefined,
+      payment: query.payment || undefined,
+      from: query.from || undefined,
+      to: query.to || undefined,
       sort: query.sort,
       page: query.page,
       limit: PAGE_SIZE,
@@ -162,14 +209,14 @@ async function BookingList({ query }: { query: Query }) {
   if (data.total === 0) {
     return (
       <EmptyList>
-        {query.search ? (
+        {filtered ? (
           <>
-            Nothing matches &ldquo;{query.search}&rdquo;.{" "}
+            No bookings match these filters.{" "}
             <Link
-              href={href({ ...query, search: "", page: 1 })}
+              href={href({ ...query, ...NO_FILTERS, page: 1 })}
               className="font-semibold text-terracotta hover:underline"
             >
-              Clear search
+              Clear filters
             </Link>
           </>
         ) : query.tab.slug ? (
@@ -272,15 +319,26 @@ async function BookingList({ query }: { query: Query }) {
                   <span className="truncate">{b.location}</span>
                 </li>
               </ul>
-              <p className="mt-2 text-xs text-muted-foreground">
-                {b.customerEmail} · {b.contactPhone}
-              </p>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <p className="min-w-0 text-xs wrap-break-word text-muted-foreground">
+                  {b.customerEmail} · {b.contactPhone}
+                </p>
+                <Link
+                  href={`${BASE}/${b._id}`}
+                  className="inline-flex items-center gap-1 text-sm font-bold text-terracotta underline-offset-4 hover:underline"
+                >
+                  View details
+                  <ArrowRight aria-hidden size={15} />
+                </Link>
+              </div>
               {reason && (
                 <p className="mt-3 rounded-2xl bg-muted/70 px-4 py-2.5 text-sm">
                   <span className="font-semibold">
                     {b.status === "Rejected"
                       ? "Caterer's reason: "
-                      : "Customer's reason: "}
+                      : b.cancelledBy === "Admin"
+                        ? "Admin's reason: "
+                        : "Customer's reason: "}
                   </span>
                   {reason}
                 </p>
