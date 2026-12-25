@@ -19,6 +19,23 @@ This repository is the Next.js frontend. It also handles login with BetterAuth a
 - Cloudinary for image uploads (signed by the server)
 - next-themes for light and dark mode
 
+## npm packages
+
+| Package | Used for |
+| --- | --- |
+| `next`, `react`, `react-dom` | App Router pages, server components and route handlers |
+| `better-auth`, `@better-auth/mongo-adapter`, `mongodb` | Login, Google sign-in, sessions and JWTs, stored in MongoDB |
+| `stripe` | Creating Stripe Checkout sessions |
+| `@base-ui/react`, `shadcn`, `class-variance-authority`, `cn`, `tw-animate-css` | Dialogs, menus and button variants |
+| `lucide-react` | Icons |
+| `motion` | Animations on the home page and dashboards |
+| `recharts` | Dashboard charts |
+| `sonner` | Toast notifications |
+| `next-themes` | Light and dark mode |
+| `server-only` | Keeps server code such as the MongoDB client out of the browser |
+| `tailwindcss`, `@tailwindcss/postcss` | Styling (dev) |
+| `typescript`, `eslint`, `eslint-config-next`, `prettier`, `prettier-plugin-tailwindcss` | Type checking, linting and formatting (dev) |
+
 ## Features
 
 ### Public pages
@@ -30,15 +47,18 @@ This repository is the Next.js frontend. It also handles login with BetterAuth a
 
 ### Dashboards
 
-- **Customer:** overview with charts, bookings with status tabs, booking details with a progress tracker, pay after the event, leave a review, cancel a pending booking, payment history and profile.
+- **Customer:** overview with total, pending, confirmed and completed bookings, amount paid, charts and recent bookings; bookings with status tabs, booking details with a progress tracker, pay after the event, leave a review, cancel a pending booking, payment history and profile.
 - **Catering manager:**
   - Packages with photos and menus.
   - Booking requests to accept or decline with a reason, and events to move from Confirmed to Completed.
-  - Payments and a business profile.
+  - Overview with packages, booking requests, confirmed and completed events, revenue received and events awaiting payment.
+  - Payments with transaction details, and a business profile.
 - **Admin:**
   - Overview with revenue, booking and sign-up charts.
   - Catering managers and customers, with role changes and account activation.
-  - All bookings, transactions, and package moderation (feature, hide or remove).
+  - All bookings with filters by status, caterer, payment status and event date, booking details, and cancelling reported or fraudulent bookings with a reason.
+  - Transactions with details for each payment.
+  - Package moderation: edit, feature, hide or remove.
   - Categories and review moderation.
 
 ### Across the app
