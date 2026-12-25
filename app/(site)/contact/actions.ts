@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers"
 import { ObjectId } from "mongodb"
+import { notifyAdmins } from "@/app/lib/contact-messages"
 import { connectMongoDB } from "@/app/lib/mongodb"
 import {
   isTopic,
@@ -95,6 +96,19 @@ export async function sendContactMessage(
         "Your message couldn't be sent. Try again, or email us directly.",
       values,
     }
+  }
+
+  try {
+    const partner = values.topic === "partner"
+    await notifyAdmins({
+      title: partner ? "New catering partner request" : "New contact message",
+      message: `${values.name} wrote: "${values.message.slice(0, 120)}${values.message.length > 120 ? "…" : ""}"`,
+      link: partner
+        ? "/dashboard/admin/messages?topic=partner"
+        : "/dashboard/admin/messages",
+    })
+  } catch {
+    // The message is saved; a missed notification still shows on the Messages page.
   }
 
   return { status: "sent" }

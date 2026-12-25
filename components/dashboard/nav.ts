@@ -3,6 +3,7 @@ import {
   CalendarDays,
   ChefHat,
   CreditCard,
+  Inbox,
   LayoutDashboard,
   MessageSquareText,
   Package,
@@ -78,6 +79,7 @@ export const dashboardNav: Record<Role, DashboardLink[]> = {
       href: "/dashboard/admin/transactions",
       icon: ReceiptText,
     },
+    { label: "Messages", href: "/dashboard/admin/messages", icon: Inbox },
     {
       label: "Reviews",
       href: "/dashboard/admin/reviews",
