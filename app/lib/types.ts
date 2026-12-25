@@ -170,6 +170,8 @@ export type CustomerStats = {
   totals: {
     bookings: number
     upcoming: number
+    pending: number
+    confirmed: number
     completed: number
     spent: number
     paidEvents: number
@@ -180,6 +182,10 @@ export type CustomerStats = {
   byEventType: Record<EventType, number>
   monthlySpending: (MonthPoint & { spent: number; events: number })[]
   upcoming: UpcomingBooking[]
+  recent: (UpcomingBooking & {
+    paymentStatus: PaymentStatus
+    createdAt: string
+  })[]
   toReview: {
     _id: string
     packageSnapshot: { name: string; image: string }
@@ -191,6 +197,7 @@ export type ManagerStats = {
   totals: {
     bookings: number
     pendingRequests: number
+    confirmedBookings: number
     upcomingEvents: number
     ongoingEvents: number
     completedEvents: number

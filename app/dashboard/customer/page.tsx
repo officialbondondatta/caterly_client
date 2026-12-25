@@ -3,9 +3,11 @@ import Image from "next/image"
 import Link from "next/link"
 import {
   ArrowRight,
+  BookOpenCheck,
   CalendarCheck,
   CircleCheck,
   CreditCard,
+  Hourglass,
   Search,
   Star,
   Users,
@@ -130,21 +132,38 @@ export default async function CustomerOverview() {
         </div>
       )}
 
-      <div className="mt-8 grid gap-3 *:min-w-0 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+      <div className="mt-8 grid gap-3 *:min-w-0 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+        <StatTile
+          icon={BookOpenCheck}
+          label="Total bookings"
+          value={count(totals.bookings)}
+          note="Every request you have sent"
+        />
+        <StatTile
+          icon={Hourglass}
+          label="Pending requests"
+          value={count(totals.pending)}
+          note="Waiting for the caterer to answer"
+        />
         <StatTile
           icon={CalendarCheck}
-          label="Active bookings"
-          value={count(totals.upcoming)}
-          note="Pending, confirmed or in progress"
+          label="Confirmed bookings"
+          value={count(totals.confirmed)}
+          note="Accepted, in preparation or in progress"
         />
         <StatTile
           icon={CircleCheck}
           label="Completed events"
           value={count(totals.completed)}
+          note={
+            awaitingPayment.count
+              ? `${awaitingPayment.count} waiting for payment`
+              : "All paid"
+          }
         />
         <StatTile
           icon={CreditCard}
-          label="Total spent"
+          label="Total amount paid"
           value={bdt(totals.spent)}
           note={`Across ${totals.paidEvents} paid ${totals.paidEvents === 1 ? "event" : "events"}`}
         />
@@ -191,7 +210,9 @@ export default async function CustomerOverview() {
       <div className="mt-6 grid gap-6 *:min-w-0 xl:grid-cols-3">
         <section className="rounded-3xl border border-border bg-card p-5 sm:p-6 xl:col-span-2">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-heading text-xl font-semibold">Coming up</h2>
+            <h2 className="font-heading text-xl font-semibold">
+              Recent bookings
+            </h2>
             <Link
               href="/dashboard/customer/bookings"
               className="text-sm font-bold text-terracotta underline-offset-4 hover:underline"
@@ -199,9 +220,9 @@ export default async function CustomerOverview() {
               All bookings
             </Link>
           </div>
-          {stats.upcoming.length ? (
+          {stats.recent.length ? (
             <ul className="mt-4 divide-y divide-border">
-              {stats.upcoming.map((b) => (
+              {stats.recent.map((b) => (
                 <li key={b._id}>
                   <Link
                     href={bookingHref(b._id)}
@@ -222,18 +243,28 @@ export default async function CustomerOverview() {
                         {eventDay(b.eventDate)} at {clock(b.eventTime)} ·{" "}
                         {count(b.guestCount)} guests
                       </p>
+                      <StatusBadge
+                        status={b.status}
+                        paymentStatus={b.paymentStatus}
+                        className="mt-1.5 sm:hidden"
+                      />
                     </div>
-                    <StatusBadge
-                      status={b.status}
-                      className="hidden sm:inline-flex"
-                    />
+                    <div className="hidden shrink-0 flex-col items-end gap-1 sm:flex">
+                      <StatusBadge
+                        status={b.status}
+                        paymentStatus={b.paymentStatus}
+                      />
+                      <p className="text-sm font-semibold tabular-nums">
+                        {bdt(b.totalAmount)}
+                      </p>
+                    </div>
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
             <p className="mt-4 text-sm text-muted-foreground">
-              No upcoming events. Your next booking will show here.
+              No bookings yet. Your next booking will show here.
             </p>
           )}
         </section>

@@ -1,6 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { BookOpenCheck, ChefHat, Clock, Users, Wallet } from "lucide-react"
+import {
+  BookOpenCheck,
+  ChefHat,
+  CircleCheck,
+  Clock,
+  Package,
+  Users,
+  Wallet,
+} from "lucide-react"
 import { serverApi } from "@/app/lib/api-server"
 import { bdt, count, eventDay, when } from "@/app/lib/format"
 import { requireRole } from "@/app/lib/session"
@@ -115,30 +123,10 @@ export default async function AdminOverview() {
         </div>
       )}
 
-      <div className="mt-8 grid gap-3 *:min-w-0 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-        <StatTile
-          icon={Wallet}
-          label="Revenue"
-          value={bdt(totals.revenue)}
-          note={
-            totals.paidTransactions
-              ? `From ${plural(totals.paidTransactions, "payment", "payments")}`
-              : "No payments yet"
-          }
-        />
-        <StatTile
-          icon={BookOpenCheck}
-          label="Bookings"
-          value={count(totals.bookings)}
-          note={
-            pendingRequests
-              ? `${plural(pendingRequests, "request", "requests")} waiting on caterers`
-              : `${plural(totals.completedEvents, "event", "events")} completed`
-          }
-        />
+      <div className="mt-8 grid gap-3 *:min-w-0 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         <StatTile
           icon={Users}
-          label="Customers"
+          label="Registered customers"
           value={count(totals.customers)}
           note={
             newCustomers
@@ -148,9 +136,44 @@ export default async function AdminOverview() {
         />
         <StatTile
           icon={ChefHat}
-          label="Caterers"
+          label="Catering managers"
           value={count(totals.managers)}
+        />
+        <StatTile
+          icon={Package}
+          label="Catering packages"
+          value={count(packages.total)}
           note={`${plural(packages.listed, "package", "packages")} open for booking`}
+        />
+        <StatTile
+          icon={BookOpenCheck}
+          label="Total bookings"
+          value={count(totals.bookings)}
+          note={
+            pendingRequests
+              ? `${plural(pendingRequests, "request", "requests")} waiting on caterers`
+              : "No requests waiting on caterers"
+          }
+        />
+        <StatTile
+          icon={CircleCheck}
+          label="Completed events"
+          value={count(totals.completedEvents)}
+          note={
+            awaitingPayment.count
+              ? `${count(awaitingPayment.count)} waiting for payment`
+              : "All paid"
+          }
+        />
+        <StatTile
+          icon={Wallet}
+          label="Revenue received"
+          value={bdt(totals.revenue)}
+          note={
+            totals.paidTransactions
+              ? `From ${plural(totals.paidTransactions, "payment", "payments")}`
+              : "No payments yet"
+          }
         />
       </div>
 

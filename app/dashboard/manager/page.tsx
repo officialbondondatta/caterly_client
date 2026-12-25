@@ -6,7 +6,10 @@ import {
   BellRing,
   CalendarDays,
   ChefHat,
+  CircleCheck,
+  Hourglass,
   Inbox,
+  Package,
   Plus,
   Star,
   Wallet,
@@ -146,41 +149,57 @@ export default async function ManagerOverview() {
         </div>
       )}
 
-      <div className="mt-8 grid gap-3 *:min-w-0 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+      <div className="mt-8 grid gap-3 *:min-w-0 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+        <StatTile
+          icon={Package}
+          label="Catering packages"
+          value={count(packages.total)}
+          note={
+            offline
+              ? `${packages.available} open for booking, ${offline} offline`
+              : "All open for booking"
+          }
+        />
         <StatTile
           icon={Inbox}
-          label="Pending requests"
-          value={count(totals.pendingRequests)}
-          note={`You accept ${totals.acceptanceRate}% of requests`}
+          label="Booking requests"
+          value={count(totals.bookings)}
+          note={
+            totals.pendingRequests
+              ? `${totals.pendingRequests} waiting for your answer`
+              : `You accept ${totals.acceptanceRate}% of requests`
+          }
         />
         <StatTile
           icon={CalendarDays}
-          label="Upcoming events"
-          value={count(totals.upcomingEvents)}
+          label="Confirmed bookings"
+          value={count(totals.confirmedBookings)}
           note={
             totals.ongoingEvents
-              ? `Plus ${totals.ongoingEvents} in progress now`
-              : "Confirmed or in preparation"
+              ? `${totals.ongoingEvents} in progress now`
+              : "Accepted or in preparation"
           }
+        />
+        <StatTile
+          icon={CircleCheck}
+          label="Completed events"
+          value={count(totals.completedEvents)}
+          note={`${count(totals.guestsServed)} guests served at paid events`}
         />
         <StatTile
           icon={Wallet}
-          label="Earnings"
+          label="Revenue received"
           value={bdt(totals.revenue)}
+          note={`From ${totals.paidEvents} successful ${totals.paidEvents === 1 ? "transaction" : "transactions"}`}
+        />
+        <StatTile
+          icon={Hourglass}
+          label="Awaiting payment"
+          value={count(awaitingPayment.count)}
           note={
             awaitingPayment.count
               ? `${bdt(awaitingPayment.amount)} still to be paid`
-              : `From ${totals.paidEvents} paid ${totals.paidEvents === 1 ? "event" : "events"}`
-          }
-        />
-        <StatTile
-          icon={Star}
-          label="Average rating"
-          value={rating.count ? rating.average.toFixed(1) : "None yet"}
-          note={
-            rating.count
-              ? `From ${rating.count} ${rating.count === 1 ? "review" : "reviews"}`
-              : "Reviews come in after paid events"
+              : "Every completed event is paid"
           }
         />
       </div>
@@ -359,6 +378,18 @@ export default async function ManagerOverview() {
             </p>
           </Panel>
           <Panel title="Recent reviews">
+            {rating.count > 0 && (
+              <p className="-mt-1 mb-5 flex items-center gap-2 text-sm text-muted-foreground">
+                <Star aria-hidden size={16} className="fill-honey text-honey" />
+                <span>
+                  <span className="font-semibold text-foreground">
+                    {rating.average.toFixed(1)}
+                  </span>{" "}
+                  average from {rating.count}{" "}
+                  {rating.count === 1 ? "review" : "reviews"}
+                </span>
+              </p>
+            )}
             {reviews?.reviews.length ? (
               <ul className="space-y-5">
                 {reviews.reviews.map((r) => (
